@@ -3590,5 +3590,70 @@ form.addEventListener("submit", async event => {
 
 <!-- END RE:BORN FLOATING BANNER -->
 
+<style>
+@media (max-width: 768px) {
+
+  #reborn-floating {
+    width: 145px;
+    right: 10px;
+    bottom: calc(85px + env(safe-area-inset-bottom, 0px));
+  }
+
+  #reborn-floating .rb-panel {
+    padding: 10px;
+    border-radius: 8px;
+  }
+
+  #reborn-floating .rb-label,
+  #reborn-floating .rb-description {
+    display: none;
+  }
+
+  #reborn-floating .rb-logo {
+    font-size: 29px;
+    margin-bottom: 6px;
+  }
+
+  #reborn-floating .rb-copy {
+    font-size: 9px;
+    margin-bottom: 7px;
+    line-height: 1.5;
+  }
+
+  #reborn-floating .rb-price {
+    font-size: 23px;
+  }
+
+  #reborn-floating .rb-price small {
+    font-size: 8px;
+  }
+
+  #reborn-floating .rb-cta {
+    background: transparent;
+    padding: 0;
+    margin-top: 8px;
+    font-size: 9px;
+  }
+
+  #reborn-floating .rb-close {
+    width: 22px;
+    height: 22px;
+    top: 2px;
+    right: 2px;
+    font-size: 17px;
+  }
+
+  #reborn-floating .rb-mini {
+    font-size: 19px;
+    padding: 6px 10px;
+  }
+
+  #reborn-floating.rb-collapsed {
+    width: auto;
+  }
+
+}
+</style>
+
 </body>
 </html>
