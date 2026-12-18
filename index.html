@@ -4,754 +4,1986 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RESET｜札幌のパーソナルトレーニング</title>
-<meta name="description" content="札幌のパーソナルトレーニングRESET。通常パーソナルと90日卒業プログラムで、身体づくりと自立をサポートします。">
+<meta name="theme-color" content="#101110">
+
+<title>RESET｜札幌の90日卒業型パーソナルジム</title>
+<meta name="description" content="札幌店・大通店でパーソナルトレーニングを提供するRESET。90日間で身体づくりの知識と習慣を身につけ、自立を目指すパーソナルジム。">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Noto+Sans+JP:wght@400;500;600;700;900&display=swap" rel="stylesheet">
 
 <style>
+
+/* ==============================
+   RESET DESIGN SYSTEM
+============================== */
+
 :root {
-  --black: #101010;
-  --panel: #171717;
-  --gold: #c5a46d;
-  --white: #f5f2ec;
-  --gray: #aaa49a;
-  --line: #39352f;
+  --black: #101110;
+  --dark: #191b19;
+  --white: #ffffff;
+  --paper: #f1f2ee;
+  --lime: #c8f53d;
+  --gray: #a4a7a0;
+  --text: #202220;
+  --line: #d9dcd4;
+  --display: "Barlow Condensed", sans-serif;
+  --sans: "Noto Sans JP", sans-serif;
 }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
 body {
   margin: 0;
   background: var(--black);
   color: var(--white);
-  font-family: "Noto Sans JP", "Yu Gothic", sans-serif;
-  line-height: 1.9;
+  font-family: var(--sans);
+  line-height: 1.8;
+  overflow-x: hidden;
 }
-a { color: inherit; text-decoration: none; }
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--lime);
+  color: var(--black);
+}
+
+.container {
+  width: min(1180px, 88%);
+  margin: 0 auto;
+}
+
+section {
+  padding: 110px 0;
+}
+
+.section-index {
+  font-family: var(--display);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+.section-heading {
+  font-family: var(--display);
+  font-size: clamp(65px, 10vw, 130px);
+  line-height: .9;
+  font-weight: 800;
+  letter-spacing: -2px;
+  margin: 0 0 20px;
+}
+
+.section-jp {
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 45px;
+}
+
+.light {
+  background: var(--paper);
+  color: var(--text);
+}
+
+.accent {
+  color: var(--lime);
+}
+
+/* ==============================
+   HEADER
+============================== */
 
 header {
-  min-height: 76px;
-  padding: 10px 8%;
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 1000;
+  background: rgba(16,17,16,.94);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid #ffffff20;
+}
+
+.header-inner {
+  width: min(1400px, 92%);
+  height: 76px;
+  margin: auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid #292929;
 }
-.logo img {
-  width: 125px;
+
+.brand img {
+  width: 120px;
   height: 48px;
   object-fit: contain;
-  display: block;
 }
+
 nav {
   display: flex;
-  gap: 25px;
-  font-size: 12px;
-  color: #ddd;
+  align-items: center;
+  gap: 28px;
 }
-nav a:hover { color: var(--gold); }
+
+nav a {
+  font-size: 12px;
+  font-weight: 600;
+  transition: color .2s;
+}
+
+nav a:hover {
+  color: var(--lime);
+}
+
+.header-cta {
+  background: var(--lime);
+  color: var(--black);
+  padding: 12px 22px;
+  font-weight: 900;
+}
+
+nav .header-cta:hover {
+  color: var(--black);
+  background: white;
+}
+
+.menu-toggle {
+  display: none;
+  border: 0;
+  background: transparent;
+  color: white;
+  padding: 10px;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 27px;
+  height: 2px;
+  margin: 6px 0;
+  background: currentColor;
+}
+
+/* ==============================
+   HERO
+============================== */
 
 .hero {
-  min-height: 650px;
-  padding: 120px 10%;
+  position: relative;
+  min-height: 100svh;
+  padding: 155px 0 90px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 85% 35%,
+      #303b1c 0%,
+      transparent 45%
+    ),
+    #101110;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(#ffffff08 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff08 1px, transparent 1px);
+  background-size: 70px 70px;
+  pointer-events: none;
+}
+
+.hero-number {
+  position: absolute;
+  right: -2%;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--display);
+  font-size: clamp(320px, 58vw, 850px);
+  font-weight: 900;
+  line-height: .8;
+  color: transparent;
+  -webkit-text-stroke: 1px #c8f53d40;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--display);
+  font-size: 16px;
+  letter-spacing: 4px;
+  color: var(--lime);
+}
+
+.hero-label::before {
+  content: "";
+  width: 32px;
+  height: 3px;
+  background: var(--lime);
+}
+
+.hero h1 {
+  font-family: var(--display);
+  font-size: clamp(85px, 15vw, 220px);
+  font-weight: 900;
+  line-height: .76;
+  letter-spacing: -3px;
+  margin: 38px 0;
+}
+
+.hero h1 span {
+  color: var(--lime);
+}
+
+.hero-jp {
+  font-size: clamp(23px, 3vw, 38px);
+  font-weight: 900;
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.hero-description {
+  font-size: 14px;
+  color: #c8cbc4;
+  max-width: 550px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+  min-height: 62px;
+  padding: 15px 28px;
+  background: var(--lime);
+  color: var(--black);
+  font-size: 14px;
+  font-weight: 900;
+  transition: background .25s, transform .25s;
+}
+
+.button:hover {
+  background: white;
+  transform: translateY(-3px);
+}
+
+.hero .button {
+  margin-top: 30px;
+}
+
+.hero-location {
+  margin-top: 35px;
+  color: var(--gray);
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+/* ==============================
+   MOVING TEXT
+============================== */
+
+.marquee {
+  overflow: hidden;
+  background: var(--lime);
+  color: var(--black);
+  padding: 15px 0;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 25s linear infinite;
+}
+
+.marquee-group {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.marquee-group span {
+  font-family: var(--display);
+  font-size: 35px;
+  font-weight: 800;
+  white-space: nowrap;
+  padding-right: 40px;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ==============================
+   CONCEPT
+============================== */
+
+.concept-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+  align-items: center;
+}
+
+.concept-copy {
+  font-size: clamp(27px, 4vw, 48px);
+  font-weight: 900;
+  line-height: 1.6;
+  margin: 0 0 28px;
+}
+
+.concept-copy span {
+  background: var(--lime);
+  padding: 0 6px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.concept-text p {
+  font-size: 15px;
+  line-height: 2.2;
+}
+
+.concept-visual {
+  background: var(--black);
+  color: white;
+  min-height: 430px;
+  padding: 40px;
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  background:
-    linear-gradient(90deg, #101010 0%, #101010e8 55%, #10101080 100%),
-    url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1800&q=85") center/cover;
 }
-.eyebrow {
-  color: var(--gold);
-  letter-spacing: 4px;
-  font-size: 12px;
-}
-.hero h1 {
-  font-family: Georgia, serif;
-  font-size: clamp(44px, 7vw, 82px);
-  font-weight: 400;
-  line-height: 1.2;
-  letter-spacing: 3px;
-  margin: 20px 0;
-}
-.hero h1 span { color: var(--gold); }
-.hero p { color: #ccc; font-size: 15px; }
 
-.gold-line {
-  width: 55px;
-  height: 1px;
-  background: var(--gold);
-  margin: 25px 0;
+.concept-visual .big-number {
+  font-family: var(--display);
+  font-size: clamp(150px, 23vw, 320px);
+  font-weight: 900;
+  line-height: .8;
+  color: var(--lime);
 }
-.button {
-  display: inline-block;
-  width: fit-content;
-  margin-top: 25px;
-  padding: 13px 34px;
-  border: 1px solid var(--gold);
-  color: var(--gold);
+
+.concept-visual .days {
+  font-family: var(--display);
+  font-size: 65px;
+  line-height: 1;
+  font-weight: 800;
+}
+
+.concept-visual p {
   font-size: 13px;
   letter-spacing: 2px;
-  transition: .3s;
-}
-.button:hover {
-  background: var(--gold);
-  color: #111;
+  margin-top: 25px;
 }
 
-section { padding: 95px 10%; }
-.section-title {
-  font-family: Georgia, serif;
-  color: var(--gold);
-  font-size: 35px;
-  font-weight: 400;
-  letter-spacing: 3px;
-  margin: 0 0 8px;
-}
-.section-sub {
-  color: var(--gray);
-  font-size: 11px;
-  letter-spacing: 3px;
-  margin-bottom: 42px;
-}
-.intro { background: var(--panel); }
-.intro-text {
-  max-width: 720px;
-  color: #d0ccc5;
-}
-.intro-text strong {
-  color: var(--gold);
-  font-weight: 500;
+/* ==============================
+   PROGRAM
+============================== */
+
+.program {
+  background: var(--black);
 }
 
-/* PROGRAM */
 .program-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 18px;
 }
+
 .program-card {
-  border: 1px solid var(--line);
-  padding: 30px 25px;
-  background: #151515;
+  border: 1px solid #ffffff26;
+  padding: 32px;
+  min-height: 350px;
+  background: var(--dark);
+  transition: border-color .3s, transform .3s;
 }
-.program-card .number {
-  color: var(--gold);
-  font-family: Georgia, serif;
-  font-size: 32px;
+
+.program-card:hover {
+  border-color: var(--lime);
+  transform: translateY(-6px);
 }
-.program-card h3 {
+
+.phase {
+  color: var(--lime);
+  font-family: var(--display);
   font-size: 17px;
-  font-weight: 500;
+  letter-spacing: 3px;
 }
+
+.program-number {
+  font-family: var(--display);
+  font-size: 100px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--lime);
+}
+
+.program-card h3 {
+  font-size: 21px;
+  margin: 18px 0;
+}
+
 .program-card p {
-  color: var(--gray);
   font-size: 13px;
+  color: #bfc2b9;
+  line-height: 2;
 }
 
-/* MESSAGE */
-.message {
-  background: var(--panel);
-  text-align: center;
-}
-.message h2 {
-  font-family: Georgia, serif;
-  font-size: clamp(28px, 4vw, 48px);
-  font-weight: 400;
-  line-height: 1.5;
-}
-.message h2 span { color: var(--gold); }
-.message p {
-  color: var(--gray);
-  font-size: 14px;
+.program-card ul {
+  padding-left: 18px;
+  font-size: 13px;
+  color: #bfc2b9;
 }
 
-/* PRICING */
-.pricing {
-  background: #111;
-}
-.pricing-heading {
-  text-align: center;
-  margin-bottom: 45px;
-}
-.pricing-heading .section-sub { margin-bottom: 0; }
+/* ==============================
+   SUPPORT
+============================== */
 
-.price-block {
-  margin-bottom: 65px;
+.support-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
 }
-.price-block-title {
-  color: var(--gold);
-  font-size: 22px;
-  font-weight: 400;
-  letter-spacing: 2px;
-  margin-bottom: 8px;
+
+.support-item {
+  padding: 28px 22px;
+  border-bottom: 1px solid var(--line);
+  border-right: 1px solid var(--line);
 }
+
+.support-number {
+  font-family: var(--display);
+  font-size: 45px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.support-item h3 {
+  font-size: 16px;
+  margin: 18px 0 10px;
+}
+
+.support-item p {
+  font-size: 12px;
+  color: #555a51;
+  margin: 0;
+}
+
+/* ==============================
+   PRICING
+============================== */
+
+.price-heading {
+  font-size: 23px;
+  margin: 45px 0 10px;
+}
+
 .price-description {
-  color: var(--gray);
+  color: #bfc2b9;
   font-size: 13px;
   margin-bottom: 25px;
 }
+
 .price-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 12px;
 }
+
 .price-card {
-  position: relative;
-  text-align: center;
-  background: #191919;
-  border: 1px solid var(--line);
-  padding: 28px 12px;
+  background: var(--dark);
+  border: 1px solid #ffffff25;
+  padding: 28px 20px;
 }
-.price-card.popular {
-  border: 1px solid var(--gold);
-  background: #211d17;
+
+.price-card.featured {
+  border-color: var(--lime);
 }
-.popular-label {
-  display: inline-block;
-  color: #111;
-  background: var(--gold);
-  font-size: 10px;
-  letter-spacing: 1px;
-  padding: 3px 12px;
-  margin-bottom: 12px;
-}
+
 .price-card h3 {
   font-size: 15px;
-  font-weight: 400;
-  margin: 8px 0 12px;
+  margin: 0 0 15px;
 }
+
 .price-amount {
-  font-size: clamp(23px, 2.5vw, 31px);
-  font-weight: 500;
-  letter-spacing: -1px;
+  font-family: var(--display);
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: 700;
+  line-height: 1;
 }
+
 .price-amount small {
+  font-family: var(--sans);
   font-size: 13px;
 }
+
 .price-per {
-  color: var(--gold);
   font-size: 12px;
-  margin-top: 8px;
-}
-.price-note {
   color: var(--gray);
-  font-size: 11px;
-  margin-top: 20px;
+  margin-top: 12px;
 }
-.option-box {
+
+.price-option {
+  margin: 15px 0 55px;
+  padding: 24px;
+  border: 1px solid #ffffff25;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 20px;
-  padding: 22px 28px;
-  border: 1px solid var(--gold);
-  margin-top: 22px;
-  background: #191919;
 }
-.option-box-title {
+
+.price-option h3 {
   font-size: 15px;
+  margin: 0;
 }
-.option-box p {
-  color: var(--gray);
+
+.price-option p {
   font-size: 12px;
-  margin: 3px 0 0;
+  color: var(--gray);
+  margin: 5px 0 0;
 }
-.option-price {
-  color: var(--gold);
-  font-size: 26px;
+
+.option-amount {
+  color: var(--lime);
+  font-size: 22px;
+  font-weight: 700;
   white-space: nowrap;
 }
-.option-price small { font-size: 12px; }
 
-/* 90 DAYS */
-.graduate-box {
-  border: 1px solid var(--gold);
-  background: linear-gradient(145deg, #211d17, #151515);
-  padding: 38px;
-}
-.graduate-top {
-  display: flex;
-  justify-content: space-between;
+.graduate {
+  background: var(--lime);
+  color: var(--black);
+  padding: 50px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
   align-items: center;
-  gap: 25px;
-  flex-wrap: wrap;
-  margin-bottom: 30px;
-}
-.graduate-top h3 {
-  font-family: Georgia, serif;
-  color: var(--gold);
-  font-size: 25px;
-  font-weight: 400;
-  margin: 0;
-}
-.graduate-price {
-  color: var(--gold);
-  font-size: 38px;
-  font-weight: 500;
-}
-.graduate-price small {
-  color: var(--white);
-  font-size: 13px;
-}
-.installment {
-  border: 1px solid #5a4a31;
-  padding: 14px 20px;
-  text-align: center;
-  margin-bottom: 28px;
-  color: var(--gray);
-  font-size: 13px;
-}
-.installment strong {
-  display: block;
-  color: var(--white);
-  font-size: 25px;
-}
-.support-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1px;
-  background: var(--line);
-  border: 1px solid var(--line);
-}
-.support-item {
-  background: #171717;
-  padding: 20px 12px;
-  text-align: center;
-}
-.support-number {
-  color: var(--gold);
-  font-family: Georgia, serif;
-  font-size: 24px;
-}
-.support-item h4 {
-  font-size: 13px;
-  font-weight: 500;
-  margin: 8px 0;
-}
-.support-item p {
-  color: var(--gray);
-  font-size: 11px;
-  line-height: 1.7;
-  margin: 0;
-}
-.phase-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin-top: 25px;
-}
-.phase-card {
-  border-top: 1px solid var(--gold);
-  padding: 18px 12px;
-}
-.phase-card h4 {
-  color: var(--gold);
-  font-size: 13px;
-  font-weight: 500;
-}
-.phase-card p {
-  color: #ccc;
-  font-size: 12px;
-  margin: 5px 0;
-}
-.graduate-message {
-  text-align: center;
-  color: var(--gold);
-  font-size: 13px;
-  margin-top: 28px;
 }
 
-/* LOCATION */
-.locations {
+.graduate-label {
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.graduate h3 {
+  font-size: clamp(25px, 4vw, 40px);
+  line-height: 1.5;
+  margin: 15px 0;
+}
+
+.graduate p {
+  font-size: 14px;
+}
+
+.graduate-price {
+  font-family: var(--display);
+  font-size: clamp(65px, 9vw, 110px);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.graduate-price small {
+  font-family: var(--sans);
+  font-size: 14px;
+}
+
+.installment {
+  margin-top: 20px;
+  border-top: 1px solid #10111050;
+  padding-top: 15px;
+  font-size: 14px;
+}
+
+.installment strong {
+  font-size: 23px;
+}
+
+.dark-button {
+  background: var(--black);
+  color: white;
+  margin-top: 20px;
+}
+
+.dark-button:hover {
+  background: #333;
+  color: white;
+}
+
+/* ==============================
+   TRAINER
+============================== */
+
+.trainer-grid {
+  display: grid;
+  grid-template-columns: .85fr 1fr;
+  gap: 65px;
+  align-items: center;
+}
+
+.trainer-photo-wrap {
+  background: #d9ddd2;
+  position: relative;
+}
+
+.trainer-photo-wrap img {
+  width: 100%;
+  max-height: 650px;
+  object-fit: contain;
+  object-position: center;
+}
+
+.trainer-tag {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  background: var(--lime);
+  color: var(--black);
+  padding: 12px 24px;
+  font-family: var(--display);
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.trainer-name {
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: 4px;
+  margin: 15px 0 25px;
+}
+
+.trainer-text p {
+  font-size: 14px;
+  line-height: 2.2;
+}
+
+/* ==============================
+   LOCATION
+============================== */
+
+.location-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 20px;
 }
+
 .location-card {
-  border: 1px solid var(--line);
-  background: #151515;
-  padding-bottom: 25px;
+  background: var(--dark);
+  border: 1px solid #ffffff26;
+  padding: 35px;
+  position: relative;
   overflow: hidden;
 }
-.location-card img {
-  display: block;
-  width: 100%;
-  height: 260px;
-  object-fit: cover;
+
+.location-number {
+  font-family: var(--display);
+  font-size: 130px;
+  font-weight: 900;
+  position: absolute;
+  right: 10px;
+  bottom: -40px;
+  color: #ffffff08;
 }
+
+.location-label {
+  color: var(--lime);
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
 .location-card h3 {
-  color: var(--gold);
-  font-size: 22px;
-  font-weight: 400;
-  margin: 22px 30px 8px;
+  font-family: var(--display);
+  font-size: 65px;
+  line-height: 1;
+  margin: 20px 0 10px;
 }
+
+.location-name {
+  font-size: 20px;
+  font-weight: 700;
+}
+
 .location-card p {
-  color: var(--gray);
   font-size: 13px;
-  margin: 5px 30px;
-}
-
-/* TRAINER */
-.trainer { background: var(--panel); }
-.trainer-inner {
-  max-width: 900px;
-  display: grid;
-  grid-template-columns: minmax(250px, 350px) 1fr;
-  gap: 45px;
-  align-items: center;
-}
-.trainer-photo {
-  width: 100%;
-  height: auto;
-  max-height: 620px;
-  object-fit: contain;
-  object-position: center top;
-  display: block;
-}
-.trainer-name {
-  font-size: 26px;
-  letter-spacing: 4px;
-}
-.trainer p {
-  color: #c4c0b9;
-  font-size: 14px;
-  margin-bottom: 13px;
-}
-
-/* CONTACT */
-.contact { text-align: center; }
-.contact p {
   color: var(--gray);
-  font-size: 14px;
 }
+
+.location-note {
+  font-size: 12px;
+  color: var(--gray);
+  margin-top: 25px;
+}
+
+/* ==============================
+   FAQ
+============================== */
+
+.faq-list {
+  border-top: 1px solid var(--line);
+}
+
+details {
+  border-bottom: 1px solid var(--line);
+  padding: 24px 0;
+}
+
+summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::after {
+  content: "+";
+  font-size: 25px;
+  font-weight: 400;
+}
+
+details[open] summary::after {
+  content: "−";
+}
+
+details p {
+  font-size: 14px;
+  color: #555a51;
+  margin: 15px 0 0;
+}
+
+/* ==============================
+   CONTACT
+============================== */
+
+.contact {
+  background: var(--lime);
+  color: var(--black);
+  text-align: center;
+}
+
+.contact h2 {
+  font-family: var(--display);
+  font-size: clamp(80px, 15vw, 190px);
+  line-height: .8;
+  font-weight: 900;
+  margin: 25px 0 35px;
+}
+
+.contact h3 {
+  font-size: clamp(23px, 4vw, 38px);
+  font-weight: 900;
+}
+
+.contact p {
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.contact .button {
+  min-width: 280px;
+}
+
+/* ==============================
+   FOOTER
+============================== */
 
 footer {
-  border-top: 1px solid #292929;
-  padding: 30px 8%;
-  text-align: center;
-  color: #777;
-  font-size: 11px;
-  letter-spacing: 2px;
-}
-footer .logo img {
-  margin: 0 auto;
+  padding: 45px 0;
+  background: var(--black);
 }
 
-@media(max-width:900px) {
-  .price-grid { grid-template-columns: repeat(2, 1fr); }
-  .support-grid { grid-template-columns: repeat(2, 1fr); }
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
 }
-@media(max-width:700px) {
-  header {
-    padding: 10px 5%;
-    flex-wrap: wrap;
-    gap: 8px;
+
+footer img {
+  width: 120px;
+  height: 50px;
+  object-fit: contain;
+}
+
+footer p {
+  color: var(--gray);
+  font-size: 11px;
+}
+
+.mobile-cta {
+  display: none;
+}
+
+/* ==============================
+   ANIMATION
+============================== */
+
+.js .reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition:
+    opacity .8s ease,
+    transform .8s ease;
+}
+
+.js .reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-content {
+  animation: hero-in 1s ease both;
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
   }
-  .logo img {
-    width: 95px;
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 950px) {
+
+  nav {
+    gap: 16px;
+  }
+
+  .concept-grid,
+  .trainer-grid {
+    gap: 35px;
+  }
+
+  .program-grid {
+    gap: 10px;
+  }
+
+  .program-card {
+    padding: 22px;
+  }
+
+  .support-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .price-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+@media (max-width: 700px) {
+
+  .container {
+    width: 88%;
+  }
+
+  section {
+    padding: 65px 0;
+  }
+
+  .header-inner {
+    height: 65px;
+  }
+
+  .brand img {
+    width: 100px;
     height: 42px;
   }
+
+  .menu-toggle {
+    display: block;
+  }
+
   nav {
-    gap: 12px;
-    font-size: 10px;
+    display: none;
+    position: absolute;
+    top: 65px;
+    left: 0;
+    right: 0;
+    background: var(--black);
+    padding: 20px 6% 30px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    border-bottom: 1px solid #ffffff30;
   }
+
+  nav.open {
+    display: flex;
+  }
+
+  nav a {
+    padding: 14px 0;
+    font-size: 14px;
+    border-bottom: 1px solid #ffffff20;
+  }
+
+  nav .header-cta {
+    text-align: center;
+    margin-top: 15px;
+    padding: 14px;
+  }
+
   .hero {
-    min-height: 570px;
-    padding: 90px 7%;
+    min-height: 680px;
+    padding: 125px 0 65px;
   }
-  section { padding: 75px 7%; }
+
+  .hero h1 {
+    font-size: clamp(75px, 19vw, 130px);
+    letter-spacing: -1px;
+    margin: 28px 0;
+  }
+
+  .hero-number {
+    right: -25%;
+    font-size: 480px;
+  }
+
+  .hero-label {
+    font-size: 12px;
+    letter-spacing: 2px;
+  }
+
+  .hero-jp {
+    font-size: 24px;
+  }
+
+  .hero-description {
+    font-size: 13px;
+  }
+
+  .hero-location {
+    margin-top: 25px;
+  }
+
+  .section-heading {
+    font-size: clamp(58px, 15vw, 95px);
+  }
+
+  .section-jp {
+    font-size: 16px;
+    margin-bottom: 28px;
+  }
+
+  .marquee-group span {
+    font-size: 25px;
+  }
+
+  .concept-grid,
   .program-grid,
-  .locations,
-  .trainer-inner,
-  .phase-grid {
+  .trainer-grid,
+  .location-grid,
+  .graduate {
     grid-template-columns: 1fr;
+    gap: 20px;
   }
-  .program-card { padding: 25px; }
-  .trainer-inner { gap: 25px; }
-  .trainer-photo {
-    width: 100%;
-    max-height: none;
-    object-fit: contain;
+
+  .concept-copy {
+    font-size: 29px;
   }
-  .price-grid { gap: 8px; }
-  .price-card { padding: 22px 8px; }
-  .graduate-box { padding: 22px 15px; }
-  .graduate-price { font-size: 31px; }
-  .option-box {
-    padding: 18px 14px;
+
+  .concept-visual {
+    min-height: 290px;
+    padding: 25px;
+  }
+
+  .concept-visual .big-number {
+    font-size: 180px;
+  }
+
+  .concept-visual .days {
+    font-size: 45px;
+  }
+
+  .program-card {
+    min-height: auto;
+    padding: 25px;
+  }
+
+  .program-number {
+    font-size: 75px;
+  }
+
+  .support-item {
+    padding: 20px 14px;
+  }
+
+  .support-item h3 {
+    font-size: 14px;
+  }
+
+  .price-card {
+    padding: 22px 15px;
+  }
+
+  .price-amount {
+    font-size: 43px;
+  }
+
+  .price-option {
     flex-direction: column;
     align-items: flex-start;
   }
-  .support-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .graduate {
+    padding: 28px 22px;
+  }
+
+  .graduate-price {
+    font-size: 75px;
+  }
+
+  .trainer-photo-wrap img {
+    max-height: 460px;
+  }
+
+  .location-card {
+    padding: 25px;
+  }
+
+  .location-card h3 {
+    font-size: 55px;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  footer {
+    padding-bottom: 110px;
+  }
+
+  .mobile-cta {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 900;
+    background: var(--black);
+    padding: 10px 5%;
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+    border-top: 1px solid #ffffff20;
+  }
+
+  .mobile-cta a {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background: var(--lime);
+    color: var(--black);
+    text-align: center;
+    font-size: 14px;
+    font-weight: 900;
+  }
+
 }
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+}
+
 </style>
 </head>
 
 <body>
 
+<!-- HEADER -->
+
 <header>
-  <a class="logo" href="#">
-    <img src="/reset-logo.png" alt="RESET">
-  </a>
-  <nav>
-    <a href="#about">ABOUT</a>
-    <a href="#program">PROGRAM</a>
-    <a href="#pricing">PRICE</a>
-    <a href="#location">LOCATION</a>
-    <a href="#contact">CONTACT</a>
-  </nav>
+  <div class="header-inner">
+
+    <a class="brand" href="#home">
+      <img src="reset-logo.png" alt="RESET">
+    </a>
+
+    <button
+      class="menu-toggle"
+      id="menuToggle"
+      aria-label="メニューを開く"
+      aria-expanded="false"
+      aria-controls="navigation"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav id="navigation">
+      <a href="#concept">RESETについて</a>
+      <a href="#program">90日プログラム</a>
+      <a href="#price">料金</a>
+      <a href="#trainer">トレーナー</a>
+      <a href="#location">店舗情報</a>
+      <a class="header-cta" href="#contact">体験予約</a>
+    </nav>
+
+  </div>
 </header>
 
 <main>
 
-<section class="hero">
-  <div class="eyebrow">PERSONAL TRAINING｜SAPPORO</div>
-  <h1>CHANGE YOUR<br><span>BODY,</span><br>CHANGE YOUR LIFE.</h1>
-  <div class="gold-line"></div>
-  <p>身体が変われば、日常が変わる。<br>そして、自分自身への自信が変わる。</p>
-  <a class="button" href="#contact">START YOUR RESET →</a>
-</section>
+<!-- HERO -->
 
-<section class="intro" id="about">
-  <h2 class="section-title">ABOUT RESET</h2>
-  <div class="section-sub">私たちについて</div>
-  <div class="intro-text">
-    <p>RESETは、単に身体を鍛えるだけのパーソナルトレーニングではありません。</p>
-    <p>今までの生活習慣を一度リセットし、筋トレを通して新しい自分に出会う。</p>
-    <p>目指すのは、トレーナーに頼り続けることではなく、<strong>自分自身で身体を管理できるようになること。</strong></p>
-    <p>身体づくりの基礎から、トレーニング・食事・習慣まで。一人ひとりのペースに合わせてサポートします。</p>
+<section class="hero" id="home">
+
+  <div class="hero-number" aria-hidden="true">90</div>
+
+  <div class="container hero-content">
+
+    <div class="hero-label">
+      PERSONAL TRAINING / SAPPORO
+    </div>
+
+    <h1>
+      CHANGE.<br>
+      <span>RESET.</span>
+    </h1>
+
+    <div class="hero-jp">
+      身体を変える。<br>
+      これからの自分を変える。
+    </div>
+
+    <p class="hero-description">
+      いつまでもトレーナーに頼るのではなく、
+      自分自身で身体を変え続けられる力を。<br>
+      RESETは、90日間で自立を目指す
+      パーソナルトレーニングです。
+    </p>
+
+    <a class="button" href="#contact">
+      体験トレーニングを相談する
+      <span>↗</span>
+    </a>
+
+    <div class="hero-location">
+      SAPPORO / ODORI
+    </div>
+
   </div>
+
 </section>
 
-<section id="program">
-  <h2 class="section-title">90 DAYS PROGRAM</h2>
-  <div class="section-sub">90日間の卒業プログラム</div>
-  <div class="program-grid">
-    <div class="program-card">
-      <div class="number">01</div>
-      <h3>FOUNDATION</h3>
-      <p>身体の使い方やトレーニングの基礎を習得。食事の基本も学び、自分の身体を知ることから始めます。</p>
+<!-- MOVING TEXT -->
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+
+    <div class="marquee-group">
+      <span>CHANGE YOUR BODY.</span>
+      <span>CHANGE YOUR LIFE.</span>
+      <span>RESET YOURSELF.</span>
+      <span>90 DAYS PROGRAM.</span>
     </div>
-    <div class="program-card">
-      <div class="number">02</div>
-      <h3>BUILD & CHANGE</h3>
-      <p>目標に合わせてトレーニングと食事を調整。自分に合った身体づくりの方法を身につけます。</p>
+
+    <div class="marquee-group">
+      <span>CHANGE YOUR BODY.</span>
+      <span>CHANGE YOUR LIFE.</span>
+      <span>RESET YOURSELF.</span>
+      <span>90 DAYS PROGRAM.</span>
     </div>
-    <div class="program-card">
-      <div class="number">03</div>
-      <h3>GRADUATION</h3>
-      <p>自分でトレーニングメニューを組み、食事も管理できる状態へ。90日間の経験をこれからの習慣に。</p>
-    </div>
+
   </div>
+</div>
+
+<!-- CONCEPT -->
+
+<section class="light" id="concept">
+
+  <div class="container">
+
+    <div class="section-index reveal">
+      01 / OUR CONCEPT
+    </div>
+
+    <h2 class="section-heading reveal">
+      WHY RESET?
+    </h2>
+
+    <div class="section-jp reveal">
+      RESETが大切にしていること
+    </div>
+
+    <div class="concept-grid">
+
+      <div class="concept-text reveal">
+
+        <h3 class="concept-copy">
+          教えられる、から<br>
+          <span>自立する、へ。</span>
+        </h3>
+
+        <p>
+          パーソナルジムを卒業したあと、
+          一人では何をすればいいか分からない。
+          そんな状態をなくしたい。
+        </p>
+
+        <p>
+          RESETでは、トレーニングを教えるだけでなく、
+          身体の仕組みや食事、生活習慣についても
+          一緒に学んでいきます。
+        </p>
+
+        <p>
+          目指すのは、一時的な変化ではありません。
+          自分の力で身体を管理し、
+          健康的な生活を続けられるようになることです。
+        </p>
+
+      </div>
+
+      <div class="concept-visual reveal">
+
+        <div class="big-number">90</div>
+        <div class="days">DAYS.</div>
+
+        <p>
+          90日間の経験を、<br>
+          これからの人生の習慣に。
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
 </section>
 
-<section class="message">
-  <div class="eyebrow">OUR PHILOSOPHY</div>
-  <h2>教えられる、から<br><span>自立するへ。</span></h2>
-  <p>90日後、自分の力で続けられる身体づくりを。</p>
+<!-- PROGRAM -->
+
+<section class="program" id="program">
+
+  <div class="container">
+
+    <div class="section-index accent reveal">
+      02 / GRADUATION PROGRAM
+    </div>
+
+    <h2 class="section-heading reveal">
+      90 DAYS<span class="accent">.</span>
+    </h2>
+
+    <div class="section-jp reveal">
+      90日間の卒業プログラム
+    </div>
+
+    <div class="program-grid">
+
+      <article class="program-card reveal">
+
+        <div class="phase">PHASE 01 / MONTH 01</div>
+        <div class="program-number">01</div>
+
+        <h3>身体を知る。</h3>
+
+        <p>
+          自分の身体の状態を理解し、
+          身体づくりに必要な基礎を身につけます。
+        </p>
+
+        <ul>
+          <li>身体の状態・目標の確認</li>
+          <li>トレーニングフォームの習得</li>
+          <li>食事・栄養の基礎知識</li>
+          <li>生活習慣の見直し</li>
+        </ul>
+
+      </article>
+
+      <article class="program-card reveal">
+
+        <div class="phase">PHASE 02 / MONTH 02</div>
+        <div class="program-number">02</div>
+
+        <h3>身体を変える。</h3>
+
+        <p>
+          一人ひとりの目標に合わせて、
+          トレーニングと食事を調整していきます。
+        </p>
+
+        <ul>
+          <li>トレーニング強度の調整</li>
+          <li>目標に合わせた食事管理</li>
+          <li>自主トレーニングの習慣化</li>
+          <li>睡眠・休養習慣の改善</li>
+        </ul>
+
+      </article>
+
+      <article class="program-card reveal">
+
+        <div class="phase">PHASE 03 / MONTH 03</div>
+        <div class="program-number">03</div>
+
+        <h3>自分で続ける。</h3>
+
+        <p>
+          トレーナーがいなくても、
+          自分で身体づくりを続けられる状態を目指します。
+        </p>
+
+        <ul>
+          <li>自分でメニューを組む</li>
+          <li>食事を自己管理する</li>
+          <li>生活習慣を安定させる</li>
+          <li>卒業後の継続プラン作成</li>
+        </ul>
+
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- SUPPORT -->
+
+<section class="light" id="support">
+
+  <div class="container">
+
+    <div class="section-index reveal">
+      03 / TOTAL SUPPORT
+    </div>
+
+    <h2 class="section-heading reveal">
+      SUPPORT.
+    </h2>
+
+    <div class="section-jp reveal">
+      90日卒業プログラムのサポート内容
+    </div>
+
+    <div class="support-grid reveal">
+
+      <div class="support-item">
+        <div class="support-number">01</div>
+        <h3>マンツーマン指導</h3>
+        <p>週1回のパーソナルトレーニング。</p>
+      </div>
+
+      <div class="support-item">
+        <div class="support-number">02</div>
+        <h3>毎日の食事管理</h3>
+        <p>LINEを利用した日々の食事サポート。</p>
+      </div>
+
+      <div class="support-item">
+        <div class="support-number">03</div>
+        <h3>個別食事プラン</h3>
+        <p>目標に合わせた無理のない食事指導。</p>
+      </div>
+
+      <div class="support-item">
+        <div class="support-number">04</div>
+        <h3>自主トレ設計</h3>
+        <p>週1〜2回の自主トレメニューを作成。</p>
+      </div>
+
+      <div class="support-item">
+        <div class="support-number">05</div>
+        <h3>進捗管理</h3>
+        <p>身体や食事、運動の変化を記録。</p>
+      </div>
+
+      <div class="support-item">
+        <div class="support-number">06</div>
+        <h3>睡眠習慣の改善</h3>
+        <p>身体の回復に必要な休養をサポート。</p>
+      </div>
+
+      <div class="support-item">
+        <div class="support-number">07</div>
+        <h3>生活習慣の改善</h3>
+        <p>継続できる健康的な生活習慣づくり。</p>
+      </div>
+
+      <div class="support-item">
+        <div class="support-number">08</div>
+        <h3>卒業後の計画</h3>
+        <p>一人でも続けられる運動・食事プラン。</p>
+      </div>
+
+    </div>
+
+  </div>
+
 </section>
 
 <!-- PRICE -->
-<section class="pricing" id="pricing">
-  <div class="pricing-heading">
-    <h2 class="section-title">PRICE PLAN</h2>
-    <div class="section-sub">料金プラン</div>
-  </div>
 
-  <div class="price-block">
-    <h3 class="price-block-title">通常パーソナルプラン</h3>
-    <p class="price-description">トレーニングをメインとしたシンプルなプラン。あなたのペースで理想の身体をつくる。</p>
+<section id="price">
 
-    <div class="price-grid">
+  <div class="container">
+
+    <div class="section-index accent reveal">
+      04 / PRICE PLAN
+    </div>
+
+    <h2 class="section-heading reveal">
+      PRICE<span class="accent">.</span>
+    </h2>
+
+    <div class="section-jp reveal">
+      料金プラン
+    </div>
+
+    <div class="graduate reveal">
+
+      <div>
+
+        <div class="graduate-label">
+          RESET / 90 DAYS
+        </div>
+
+        <h3>
+          90日卒業<br>
+          プログラム
+        </h3>
+
+        <p>
+          トレーニング・食事・生活習慣を
+          総合的にサポートするRESETの
+          オリジナルプログラム。
+        </p>
+
+      </div>
+
+      <div>
+
+        <div class="graduate-price">
+          120,000<small>円（税込）</small>
+        </div>
+
+        <div class="installment">
+          3か月分割払い対応<br>
+          <strong>40,000円 × 3回</strong><br>
+          月初のお支払い
+        </div>
+
+        <a class="button dark-button" href="#contact">
+          プログラムについて相談する
+          <span>↗</span>
+        </a>
+
+      </div>
+
+    </div>
+
+    <h3 class="price-heading reveal">
+      通常パーソナルトレーニング
+    </h3>
+
+    <p class="price-description reveal">
+      自分のペースでトレーニングを続けたい方へ。
+    </p>
+
+    <div class="price-grid reveal">
+
       <div class="price-card">
         <h3>単発プラン</h3>
-        <div class="price-amount">7,500<small>円</small></div>
-        <div class="price-per">1回あたり 7,500円</div>
+        <div class="price-amount">
+          7,500<small>円</small>
+        </div>
+        <div class="price-per">
+          1回あたり 7,500円
+        </div>
       </div>
 
       <div class="price-card">
         <h3>月4回プラン</h3>
-        <div class="price-amount">28,000<small>円</small></div>
-        <div class="price-per">1回あたり 7,000円</div>
+        <div class="price-amount">
+          28,000<small>円</small>
+        </div>
+        <div class="price-per">
+          1回あたり 7,000円
+        </div>
       </div>
 
-      <div class="price-card popular">
-        <div class="popular-label">POPULAR</div>
+      <div class="price-card featured">
         <h3>月8回プラン</h3>
-        <div class="price-amount">52,000<small>円</small></div>
-        <div class="price-per">1回あたり 6,500円</div>
+        <div class="price-amount">
+          52,000<small>円</small>
+        </div>
+        <div class="price-per">
+          1回あたり 6,500円
+        </div>
       </div>
 
       <div class="price-card">
         <h3>月12回プラン</h3>
-        <div class="price-amount">72,000<small>円</small></div>
-        <div class="price-per">1回あたり 6,000円</div>
+        <div class="price-amount">
+          72,000<small>円</small>
+        </div>
+        <div class="price-per">
+          1回あたり 6,000円
+        </div>
       </div>
+
     </div>
 
-    <div class="option-box">
+    <div class="price-option reveal">
+
       <div>
-        <div class="option-box-title">食事アドバイス（オプション）</div>
+        <h3>食事アドバイスオプション</h3>
         <p>食事のポイントや改善点をアドバイスします。</p>
       </div>
-      <div class="option-price">＋5,000<small>円／月（税込）</small></div>
+
+      <div class="option-amount">
+        ＋5,000円 / 月（税込）
+      </div>
+
     </div>
 
-    <p class="price-note">※通常プランはトレーニングをメインとしたプランです。食事管理・生活習慣改善などを含む総合的なサポートは90日卒業プログラムで対応しています。</p>
   </div>
 
-  <div class="price-block">
-    <h3 class="price-block-title">RESET 90日卒業プログラム</h3>
-    <p class="price-description">90日で、身体も習慣もリセット。トレーナーに依存せず、自分で身体を変え続ける力を身につけるプログラム。</p>
-
-    <div class="graduate-box">
-      <div class="graduate-top">
-        <h3>RESET 90 DAYS<br>GRADUATION PROGRAM</h3>
-        <div class="graduate-price">120,000<small>円（税込）</small></div>
-      </div>
-
-      <div class="installment">
-        分割払いの場合
-        <strong>40,000円 × 3か月</strong>
-        月初のお支払い
-      </div>
-
-      <div class="support-grid">
-        <div class="support-item">
-          <div class="support-number">01</div>
-          <h4>パーソナルトレーニング指導</h4>
-          <p>週1回のマンツーマン指導</p>
-        </div>
-        <div class="support-item">
-          <div class="support-number">02</div>
-          <h4>毎日の食事管理</h4>
-          <p>LINEで毎日の食事をチェック</p>
-        </div>
-        <div class="support-item">
-          <div class="support-number">03</div>
-          <h4>目標に合わせた食事プラン</h4>
-          <p>無理なく続けられる食事指導</p>
-        </div>
-        <div class="support-item">
-          <div class="support-number">04</div>
-          <h4>自主トレ設計</h4>
-          <p>週1〜2回の自主トレメニューを作成</p>
-        </div>
-        <div class="support-item">
-          <div class="support-number">05</div>
-          <h4>進捗管理</h4>
-          <p>体重・見た目・食事・トレーニングを可視化</p>
-        </div>
-        <div class="support-item">
-          <div class="support-number">06</div>
-          <h4>睡眠の質向上サポート</h4>
-          <p>睡眠習慣の改善で回復力を高める</p>
-        </div>
-        <div class="support-item">
-          <div class="support-number">07</div>
-          <h4>生活習慣改善</h4>
-          <p>日常の行動・考え方までサポート</p>
-        </div>
-        <div class="support-item">
-          <div class="support-number">08</div>
-          <h4>卒業後サポート</h4>
-          <p>卒業後も自分で続けられるプランを作成</p>
-        </div>
-      </div>
-
-      <div class="phase-grid">
-        <div class="phase-card">
-          <h4>Phase 1｜基礎をつくる（1か月目）</h4>
-          <p>・身体の状態を把握</p>
-          <p>・トレーニング基礎習得</p>
-          <p>・食事の基礎を理解</p>
-          <p>・生活習慣の土台作り</p>
-        </div>
-        <div class="phase-card">
-          <h4>Phase 2｜変化をつくる（2か月目）</h4>
-          <p>・トレーニング強度アップ</p>
-          <p>・食事内容の最適化</p>
-          <p>・自主トレの習慣化</p>
-          <p>・睡眠の質を高める</p>
-        </div>
-        <div class="phase-card">
-          <h4>Phase 3｜自立する（3か月目）</h4>
-          <p>・自分でメニューを組む</p>
-          <p>・食事を自己管理する</p>
-          <p>・生活習慣を安定させる</p>
-          <p>・卒業後の継続プラン作成</p>
-        </div>
-      </div>
-
-      <div class="graduate-message">
-        トレーナーに依存せず、自分で身体を変え続けられる力を身につける90日間。
-      </div>
-    </div>
-  </div>
 </section>
+
+<!-- TRAINER -->
+
+<section class="light" id="trainer">
+
+  <div class="container">
+
+    <div class="section-index reveal">
+      05 / PERSONAL TRAINER
+    </div>
+
+    <h2 class="section-heading reveal">
+      TRAINER.
+    </h2>
+
+    <div class="section-jp reveal">
+      代表トレーナー
+    </div>
+
+    <div class="trainer-grid">
+
+      <div class="trainer-photo-wrap reveal">
+
+        <img
+          src="trainer.jpg"
+          alt="RESET代表トレーナー 渡邊魁"
+          loading="lazy"
+        >
+
+        <div class="trainer-tag">
+          RESET / FOUNDER
+        </div>
+
+      </div>
+
+      <div class="trainer-text reveal">
+
+        <div class="section-index">
+          REPRESENTATIVE TRAINER
+        </div>
+
+        <div class="trainer-name">
+          渡邊 魁
+        </div>
+
+        <p>
+          初めまして。
+          RESET代表トレーナーの渡邊です。
+        </p>
+
+        <p>
+          私はこれまで約5年間、
+          ボディメイクの仕事に携わってきました。
+        </p>
+
+        <p>
+          その中で得た知識や経験を、
+          一人でも多くの方に届けたい。
+          身体づくりを通して、
+          自分自身に自信を持ってほしい。
+        </p>
+
+        <p>
+          そんな想いから、
+          RESETを立ち上げました。
+        </p>
+
+        <p>
+          身体を変えることは、
+          日常を変えるきっかけにもなります。
+          あなたの新しい一歩を、
+          全力でサポートします。
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- LOCATION -->
 
 <section id="location">
-  <h2 class="section-title">LOCATION</h2>
-  <div class="section-sub">トレーニング場所</div>
-  <p style="color:#aaa;font-size:14px;margin-bottom:30px;">RESETはレンタルジムを利用したパーソナルトレーニングです。</p>
 
-  <div class="locations">
-    <div class="location-card">
-      <img src="/odori-gym.jpg" alt="大通エリアのトレーニングジム">
-      <h3>ODORI</h3>
-      <p>大通エリア</p>
-      <p>地下鉄大通駅から徒歩約3分</p>
-      <p>札幌市中心部で通いやすい立地です。</p>
+  <div class="container">
+
+    <div class="section-index accent reveal">
+      06 / TRAINING LOCATION
     </div>
 
-    <div class="location-card">
-      <img src="/asabu-gym.jpg" alt="麻生エリアのトレーニングジム">
-      <h3>ASABU</h3>
-      <p>麻生エリア</p>
-      <p>近隣に駐車場あり</p>
-      <p>生活スタイルに合わせてご利用いただけます。</p>
+    <h2 class="section-heading reveal">
+      LOCATION<span class="accent">.</span>
+    </h2>
+
+    <div class="section-jp reveal">
+      トレーニング場所
     </div>
+
+    <div class="location-grid">
+
+      <article class="location-card reveal">
+
+        <div class="location-number" aria-hidden="true">
+          01
+        </div>
+
+        <div class="location-label">
+          LOCATION / 01
+        </div>
+
+        <h3>SAPPORO.</h3>
+
+        <div class="location-name">
+          札幌店
+        </div>
+
+        <p>
+          詳細な所在地・アクセスについては
+          お問い合わせください。
+        </p>
+
+      </article>
+
+      <article class="location-card reveal">
+
+        <div class="location-number" aria-hidden="true">
+          02
+        </div>
+
+        <div class="location-label">
+          LOCATION / 02
+        </div>
+
+        <h3>ODORI.</h3>
+
+        <div class="location-name">
+          大通店
+        </div>
+
+        <p>地下鉄大通駅から徒歩約3分。</p>
+        <p>札幌市中心部で通いやすい立地です。</p>
+
+      </article>
+
+    </div>
+
+    <p class="location-note">
+      ※RESETはレンタルジムを利用して
+      パーソナルトレーニングを提供しています。
+    </p>
+
   </div>
+
 </section>
 
-<section class="trainer">
-  <div class="trainer-inner">
-    <img class="trainer-photo" src="/trainer.jpg" alt="RESET代表トレーナー 渡邊魁">
+<!-- FAQ -->
 
-    <div>
-      <h2 class="section-title">TRAINER</h2>
-      <div class="section-sub">代表トレーナー</div>
-      <div class="trainer-name">渡邊 魁</div>
-      <div class="gold-line"></div>
+<section class="light" id="faq">
 
-      <p>初めまして。RESET代表トレーナーの渡邊です。</p>
-      <p>私はこれまで約5年間、ボディメイクの仕事に携わってきました。</p>
-      <p>その中で、たくさんの知識を学び、多くの経験を積んできました。</p>
-      <p>そこで得た知識や経験を、今度は一人でも多くの方に届けたい。</p>
-      <p>そして、身体づくりを通して、たくさんの人に笑顔になってほしい。</p>
-      <p>そんな想いから、RESETを立ち上げました。</p>
-      <p>身体が変わることで、自分に自信が持てる。<br>毎日が少し楽しくなる。</p>
-      <p>RESETが、そのきっかけになれたら嬉しいです。</p>
+  <div class="container">
+
+    <div class="section-index reveal">
+      07 / QUESTIONS
     </div>
+
+    <h2 class="section-heading reveal">
+      FAQ.
+    </h2>
+
+    <div class="section-jp reveal">
+      よくあるご質問
+    </div>
+
+    <div class="faq-list reveal">
+
+      <details>
+        <summary>
+          トレーニング初心者でも大丈夫ですか？
+        </summary>
+        <p>
+          もちろんです。
+          身体の使い方や基本的なフォームから、
+          一人ひとりのペースに合わせて指導します。
+        </p>
+      </details>
+
+      <details>
+        <summary>
+          90日卒業プログラムとは何ですか？
+        </summary>
+        <p>
+          トレーニング・食事・生活習慣について学び、
+          90日後に自分で身体づくりを
+          続けられるようになることを
+          目指すプログラムです。
+        </p>
+      </details>
+
+      <details>
+        <summary>
+          食事管理はどのように行いますか？
+        </summary>
+        <p>
+          90日卒業プログラムではLINEを利用し、
+          日々の食事内容を確認しながら、
+          目標に合わせたアドバイスを行います。
+        </p>
+      </details>
+
+      <details>
+        <summary>
+          分割払いはできますか？
+        </summary>
+        <p>
+          90日卒業プログラムは
+          40,000円ずつ3回の分割払いに対応しています。
+        </p>
+      </details>
+
+      <details>
+        <summary>
+          体験トレーニングは予約できますか？
+        </summary>
+        <p>
+          Instagramのダイレクトメッセージから
+          お問い合わせください。
+          ご希望の店舗や日時についてご相談いただけます。
+        </p>
+      </details>
+
+    </div>
+
   </div>
+
 </section>
+
+<!-- CONTACT -->
 
 <section class="contact" id="contact">
-  <h2 class="section-title">CONTACT</h2>
-  <div class="section-sub">お問い合わせ</div>
-  <p>まずはお気軽にご相談ください。</p>
-  <p>トレーニングについてのご質問や体験のご相談も受け付けています。</p>
-  <a class="button" href="https://www.instagram.com/reset_personal_/">INSTAGRAM →</a>
+
+  <div class="container reveal">
+
+    <div class="section-index">
+      08 / START YOUR JOURNEY
+    </div>
+
+    <h2>LET'S<br>RESET.</h2>
+
+    <h3>
+      新しい自分への、第一歩。
+    </h3>
+
+    <p>
+      トレーニングについてのご相談や<br>
+      体験のご予約を受け付けています。
+    </p>
+
+    <a
+      class="button dark-button"
+      href="https://www.instagram.com/reset_personal_/"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Instagramからお問い合わせ
+      <span>↗</span>
+    </a>
+
+  </div>
+
 </section>
 
 </main>
 
+<!-- FOOTER -->
+
 <footer>
-  <div class="logo">
-    <img src="/reset-logo.png" alt="RESET">
+
+  <div class="container footer-inner">
+
+    <div>
+      <a href="#home">
+        <img src="reset-logo.png" alt="RESET">
+      </a>
+
+      <p>
+        PERSONAL TRAINING / SAPPORO
+      </p>
+    </div>
+
+    <div>
+      <p>札幌店 / 大通店</p>
+      <p>© RESET. ALL RIGHTS RESERVED.</p>
+    </div>
+
   </div>
-  <p>PERSONAL TRAINING｜SAPPORO</p>
-  <p>© RESET. ALL RIGHTS RESERVED.</p>
+
 </footer>
+
+<!-- MOBILE CTA -->
+
+<div class="mobile-cta">
+  <a href="#contact">
+    体験予約・お問い合わせ　↗
+  </a>
+</div>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+const menuToggle = document.getElementById("menuToggle");
+const navigation = document.getElementById("navigation");
+
+function closeMenu() {
+  navigation.classList.remove("open");
+  menuToggle.setAttribute("aria-expanded", "false");
+  menuToggle.setAttribute("aria-label", "メニューを開く");
+}
+
+menuToggle.addEventListener("click", () => {
+
+  const isOpen = navigation.classList.toggle("open");
+
+  menuToggle.setAttribute(
+    "aria-expanded",
+    String(isOpen)
+  );
+
+  menuToggle.setAttribute(
+    "aria-label",
+    isOpen ? "メニューを閉じる" : "メニューを開く"
+  );
+
+});
+
+navigation.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", closeMenu);
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    closeMenu();
+  }
+});
+
+/* SCROLL REVEAL */
+
+if ("IntersectionObserver" in window) {
+
+  document.documentElement.classList.add("js");
+
+  const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+
+    });
+
+  }, {
+    threshold: 0.08
+  });
+
+  document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+  });
+
+}
+
+</script>
 
 </body>
 </html>
