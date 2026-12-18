@@ -3207,5 +3207,388 @@ form.addEventListener("submit", async event => {
 
 </script>
 
+<!-- =====================================
+     RE:BORN FLOATING BANNER
+===================================== -->
+
+<style>
+
+#reborn-floating {
+  position: fixed;
+  right: 24px;
+  bottom: 28px;
+  width: 250px;
+  z-index: 900;
+  font-family: "Noto Sans JP", sans-serif;
+  color: #ffffff;
+  animation: rbFloat 4s ease-in-out infinite;
+}
+
+#reborn-floating * {
+  box-sizing: border-box;
+}
+
+.rb-panel {
+  position: relative;
+  background:
+    radial-gradient(
+      ellipse at top right,
+      #641b28,
+      transparent 75%
+    ),
+    #111111;
+  border: 1px solid #b82d3d;
+  border-radius: 12px;
+  padding: 20px;
+  overflow: hidden;
+  animation: rbGlow 4s ease-in-out infinite;
+}
+
+.rb-link {
+  display: block;
+  color: #ffffff !important;
+  text-decoration: none !important;
+}
+
+.rb-close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: none;
+  background: transparent;
+  color: #dddddd;
+  font-size: 23px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.rb-label {
+  color: #ed8994;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .13em;
+  margin-bottom: 8px;
+}
+
+.rb-logo {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 46px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -.03em;
+  margin-bottom: 12px;
+}
+
+.rb-logo span {
+  color: #ed5866;
+}
+
+.rb-copy {
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.rb-price {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 33px;
+  font-weight: 800;
+  line-height: 1;
+  color: #ed5866;
+}
+
+.rb-price small {
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 10px;
+  color: #dddddd;
+}
+
+.rb-description {
+  font-size: 10px;
+  color: #dddddd;
+  line-height: 1.8;
+  margin-top: 8px;
+}
+
+.rb-cta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #b82d3d;
+  color: #ffffff;
+  padding: 11px 12px;
+  border-radius: 5px;
+  margin-top: 15px;
+  font-size: 11px;
+  font-weight: 700;
+  transition: background .3s;
+}
+
+.rb-link:hover .rb-cta {
+  background: #d23b4d;
+}
+
+.rb-mini {
+  display: none;
+  width: 100%;
+  padding: 12px 18px;
+  background: #201014;
+  border: 1px solid #b82d3d;
+  border-radius: 8px;
+  color: #ffffff;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 0 20px #b82d3d44;
+}
+
+.rb-mini span {
+  color: #ed5866;
+}
+
+.rb-mini small {
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 10px;
+  margin-left: 8px;
+}
+
+#reborn-floating.rb-collapsed {
+  width: auto;
+}
+
+#reborn-floating.rb-collapsed .rb-panel {
+  display: none;
+}
+
+#reborn-floating.rb-collapsed .rb-mini {
+  display: block;
+}
+
+#reborn-floating a:focus-visible,
+#reborn-floating button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+@keyframes rbFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes rbGlow {
+  0%, 100% {
+    box-shadow: 0 0 15px #b82d3d33;
+  }
+  50% {
+    box-shadow: 0 0 30px #b82d3d77;
+  }
+}
+
+/* スマートフォン */
+
+@media (max-width: 768px) {
+
+  #reborn-floating {
+    right: 12px;
+    bottom: calc(95px + env(safe-area-inset-bottom, 0px));
+    width: 185px;
+  }
+
+  .rb-panel {
+    padding: 14px;
+    border-radius: 9px;
+  }
+
+  .rb-label {
+    font-size: 7px;
+    margin-bottom: 7px;
+  }
+
+  .rb-logo {
+    font-size: 35px;
+    margin-bottom: 8px;
+  }
+
+  .rb-copy {
+    font-size: 10px;
+    margin-bottom: 9px;
+  }
+
+  .rb-price {
+    font-size: 27px;
+  }
+
+  .rb-description {
+    font-size: 9px;
+    margin-top: 6px;
+  }
+
+  .rb-cta {
+    padding: 9px;
+    margin-top: 10px;
+    font-size: 10px;
+  }
+
+  .rb-close {
+    top: 3px;
+    right: 3px;
+    font-size: 20px;
+  }
+
+  .rb-mini {
+    padding: 8px 13px;
+    font-size: 23px;
+  }
+
+  .rb-mini small {
+    font-size: 9px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  #reborn-floating,
+  .rb-panel {
+    animation: none;
+  }
+
+}
+
+</style>
+
+<div id="reborn-floating">
+
+  <div class="rb-panel" id="rb-panel">
+
+    <button
+      type="button"
+      class="rb-close"
+      id="rb-close"
+      aria-label="RE:BORNバナーを縮小"
+      aria-controls="rb-panel"
+      aria-expanded="true"
+    >
+      &times;
+    </button>
+
+    <a href="reborn.html" class="rb-link">
+
+      <div class="rb-label">
+        RESET SPECIAL PROJECT
+      </div>
+
+      <div class="rb-logo">
+        RE<span>:</span>BORN
+      </div>
+
+      <div class="rb-copy">
+        失恋した。だから、変わる。
+      </div>
+
+      <div class="rb-price">
+        ¥30,000
+        <small>/ 月・税込</small>
+      </div>
+
+      <div class="rb-description">
+        月8回・食事サポート付き<br>
+        1か月から参加可能<br>
+        初回募集5名限定
+      </div>
+
+      <div class="rb-cta">
+        特設ページを見る
+        <span aria-hidden="true">↗</span>
+      </div>
+
+    </a>
+
+  </div>
+
+  <button
+    type="button"
+    class="rb-mini"
+    id="rb-open"
+    aria-label="RE:BORNバナーを展開"
+    aria-controls="rb-panel"
+    aria-expanded="false"
+  >
+    RE<span>:</span>BORN
+    <small>特別企画 ↑</small>
+  </button>
+
+</div>
+
+<script>
+
+(function () {
+
+  // 募集終了時は false に変更
+  const REBORN_ENABLED = true;
+
+  const banner =
+    document.getElementById("reborn-floating");
+
+  const closeButton =
+    document.getElementById("rb-close");
+
+  const openButton =
+    document.getElementById("rb-open");
+
+  if (!REBORN_ENABLED) {
+    banner.style.display = "none";
+    return;
+  }
+
+  closeButton.addEventListener("click", function () {
+
+    banner.classList.add("rb-collapsed");
+
+    closeButton.setAttribute(
+      "aria-expanded", "false"
+    );
+
+    openButton.setAttribute(
+      "aria-expanded", "false"
+    );
+
+    openButton.focus();
+
+  });
+
+  openButton.addEventListener("click", function () {
+
+    banner.classList.remove("rb-collapsed");
+
+    closeButton.setAttribute(
+      "aria-expanded", "true"
+    );
+
+    openButton.setAttribute(
+      "aria-expanded", "true"
+    );
+
+    closeButton.focus();
+
+  });
+
+})();
+
+</script>
+
+<!-- END RE:BORN FLOATING BANNER -->
+
 </body>
 </html>
