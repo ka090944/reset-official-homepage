@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#101110">
 
 <title>RESET｜札幌の90日卒業型パーソナルジム</title>
-<meta name="description" content="札幌店・大通店でパーソナルトレーニングを提供するRESET。90日間で身体づくりの知識と習慣を身につけ、自立を目指すパーソナルジム。">
+<meta name="description" content="札幌のパーソナルトレーニングRESET。90日間のトレーニングと食事管理で、自分自身で身体づくりを続けられる力を身につける。">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -55,8 +55,11 @@ a {
   text-decoration: none;
 }
 
-button {
+button, input, select, textarea {
   font: inherit;
+}
+
+button {
   cursor: pointer;
 }
 
@@ -111,6 +114,36 @@ section {
   color: var(--lime);
 }
 
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  min-height: 60px;
+  padding: 15px 28px;
+  background: var(--lime);
+  color: var(--black);
+  font-size: 14px;
+  font-weight: 900;
+  border: 0;
+  transition: .25s;
+}
+
+.button:hover {
+  background: white;
+  transform: translateY(-3px);
+}
+
+.dark-button {
+  background: var(--black);
+  color: white;
+}
+
+.dark-button:hover {
+  background: #333;
+  color: white;
+}
+
 /* ==============================
    HEADER
 ============================== */
@@ -142,13 +175,13 @@ header {
 nav {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 24px;
 }
 
 nav a {
   font-size: 12px;
   font-weight: 600;
-  transition: color .2s;
+  transition: .2s;
 }
 
 nav a:hover {
@@ -232,6 +265,7 @@ nav .header-cta:hover {
 .hero-content {
   position: relative;
   z-index: 2;
+  animation: hero-in 1s ease both;
 }
 
 .hero-label {
@@ -277,25 +311,6 @@ nav .header-cta:hover {
   max-width: 550px;
 }
 
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 35px;
-  min-height: 62px;
-  padding: 15px 28px;
-  background: var(--lime);
-  color: var(--black);
-  font-size: 14px;
-  font-weight: 900;
-  transition: background .25s, transform .25s;
-}
-
-.button:hover {
-  background: white;
-  transform: translateY(-3px);
-}
-
 .hero .button {
   margin-top: 30px;
 }
@@ -305,6 +320,17 @@ nav .header-cta:hover {
   color: var(--gray);
   font-size: 12px;
   letter-spacing: 2px;
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* ==============================
@@ -378,7 +404,6 @@ nav .header-cta:hover {
   color: white;
   min-height: 430px;
   padding: 40px;
-  position: relative;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -410,10 +435,6 @@ nav .header-cta:hover {
    PROGRAM
 ============================== */
 
-.program {
-  background: var(--black);
-}
-
 .program-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -425,7 +446,7 @@ nav .header-cta:hover {
   padding: 32px;
   min-height: 350px;
   background: var(--dark);
-  transition: border-color .3s, transform .3s;
+  transition: .3s;
 }
 
 .program-card:hover {
@@ -453,7 +474,8 @@ nav .header-cta:hover {
   margin: 18px 0;
 }
 
-.program-card p {
+.program-card p,
+.program-card ul {
   font-size: 13px;
   color: #bfc2b9;
   line-height: 2;
@@ -461,8 +483,6 @@ nav .header-cta:hover {
 
 .program-card ul {
   padding-left: 18px;
-  font-size: 13px;
-  color: #bfc2b9;
 }
 
 /* ==============================
@@ -501,7 +521,132 @@ nav .header-cta:hover {
 }
 
 /* ==============================
-   PRICING
+   BEFORE & AFTER
+============================== */
+
+.results {
+  background: #e5e8df;
+  color: var(--black);
+}
+
+.result-header {
+  background: var(--black);
+  color: white;
+  padding: 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 35px;
+  margin-bottom: 25px;
+}
+
+.result-label {
+  font-family: var(--display);
+  color: var(--lime);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.result-weight {
+  font-family: var(--display);
+  color: var(--lime);
+  font-size: clamp(90px, 15vw, 175px);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.result-weight small {
+  font-size: .4em;
+}
+
+.result-header h3 {
+  font-size: 23px;
+  margin: 10px 0;
+}
+
+.result-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.result-stat {
+  padding: 20px 10px;
+  border-top: 1px solid #ffffff40;
+}
+
+.result-stat span {
+  display: block;
+  color: var(--gray);
+  font-size: 11px;
+}
+
+.result-stat strong {
+  display: block;
+  font-size: 22px;
+  margin-top: 6px;
+}
+
+.result-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  scroll-snap-type: x mandatory;
+}
+
+.result-photo {
+  margin: 0;
+  min-width: 0;
+  background: white;
+  overflow: hidden;
+  scroll-snap-align: center;
+}
+
+.result-photo img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  transition: transform .5s;
+}
+
+.result-photo:hover img {
+  transform: scale(1.025);
+}
+
+.result-photo figcaption {
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.result-photo figcaption span {
+  font-family: var(--display);
+  font-size: 18px;
+  letter-spacing: 2px;
+}
+
+.gallery-controls {
+  display: none;
+}
+
+.result-note {
+  font-size: 11px;
+  color: #62665d;
+  margin-top: 20px;
+}
+
+.result-message {
+  font-size: clamp(20px, 3vw, 30px);
+  font-weight: 900;
+  margin: 35px 0 10px;
+}
+
+/* ==============================
+   PRICE
 ============================== */
 
 .price-heading {
@@ -525,6 +670,7 @@ nav .header-cta:hover {
   background: var(--dark);
   border: 1px solid #ffffff25;
   padding: 28px 20px;
+  min-width: 0;
 }
 
 .price-card.featured {
@@ -555,7 +701,7 @@ nav .header-cta:hover {
 }
 
 .price-option {
-  margin: 15px 0 55px;
+  margin-top: 15px;
   padding: 24px;
   border: 1px solid #ffffff25;
   display: flex;
@@ -585,10 +731,13 @@ nav .header-cta:hover {
 .graduate {
   background: var(--lime);
   color: var(--black);
-  padding: 50px;
+  padding: 45px;
+}
+
+.graduate-top {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 45px;
+  gap: 35px;
   align-items: center;
 }
 
@@ -621,6 +770,31 @@ nav .header-cta:hover {
   font-size: 14px;
 }
 
+.graduate-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: #10111035;
+  border: 1px solid #10111035;
+  margin: 30px 0;
+}
+
+.graduate-stat {
+  background: var(--lime);
+  padding: 20px;
+}
+
+.graduate-stat span {
+  display: block;
+  font-size: 12px;
+}
+
+.graduate-stat strong {
+  display: block;
+  font-size: 26px;
+  font-weight: 900;
+}
+
 .installment {
   margin-top: 20px;
   border-top: 1px solid #10111050;
@@ -630,17 +804,6 @@ nav .header-cta:hover {
 
 .installment strong {
   font-size: 23px;
-}
-
-.dark-button {
-  background: var(--black);
-  color: white;
-  margin-top: 20px;
-}
-
-.dark-button:hover {
-  background: #333;
-  color: white;
 }
 
 /* ==============================
@@ -663,7 +826,6 @@ nav .header-cta:hover {
   width: 100%;
   max-height: 650px;
   object-fit: contain;
-  object-position: center;
 }
 
 .trainer-tag {
@@ -703,19 +865,51 @@ nav .header-cta:hover {
 .location-card {
   background: var(--dark);
   border: 1px solid #ffffff26;
-  padding: 35px;
-  position: relative;
   overflow: hidden;
 }
 
-.location-number {
+.location-image {
+  height: 280px;
+  overflow: hidden;
+}
+
+.location-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s;
+}
+
+.location-card:hover .location-image img {
+  transform: scale(1.05);
+}
+
+.coming-soon {
+  height: 280px;
+  background:
+    linear-gradient(135deg, #222820, #111);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.coming-soon strong {
   font-family: var(--display);
-  font-size: 130px;
-  font-weight: 900;
-  position: absolute;
-  right: 10px;
-  bottom: -40px;
-  color: #ffffff08;
+  font-size: clamp(40px, 6vw, 70px);
+  color: var(--lime);
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.coming-soon span {
+  color: var(--gray);
+  font-size: 13px;
+  letter-spacing: 3px;
+}
+
+.location-body {
+  padding: 30px;
 }
 
 .location-label {
@@ -789,38 +983,232 @@ details p {
   font-size: 14px;
   color: #555a51;
   margin: 15px 0 0;
+  line-height: 2;
 }
 
 /* ==============================
-   CONTACT
+   RESERVATION FORM
 ============================== */
 
 .contact {
   background: var(--lime);
   color: var(--black);
-  text-align: center;
 }
 
-.contact h2 {
+.contact-intro {
+  margin-bottom: 40px;
+}
+
+.contact-intro h2 {
   font-family: var(--display);
-  font-size: clamp(80px, 15vw, 190px);
-  line-height: .8;
+  font-size: clamp(75px, 13vw, 160px);
+  line-height: .85;
   font-weight: 900;
-  margin: 25px 0 35px;
+  margin: 20px 0 30px;
 }
 
-.contact h3 {
-  font-size: clamp(23px, 4vw, 38px);
-  font-weight: 900;
+.contact-intro h3 {
+  font-size: clamp(23px, 4vw, 36px);
+  margin: 0 0 15px;
 }
 
-.contact p {
+.contact-intro p {
   font-size: 14px;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: .65fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.contact-info {
+  border-top: 2px solid var(--black);
+  padding-top: 25px;
+}
+
+.contact-info h3 {
+  font-size: 22px;
+}
+
+.contact-info p {
+  font-size: 13px;
+  line-height: 2;
+}
+
+.contact-step {
+  border-bottom: 1px solid #10111035;
+  padding: 18px 0;
+}
+
+.contact-step strong {
+  display: block;
+  font-size: 16px;
+}
+
+.contact-step span {
+  font-size: 12px;
+}
+
+.instagram-link {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  border-bottom: 1px solid var(--black);
+  margin-top: 20px;
+}
+
+.reservation-form {
+  background: white;
+  padding: 35px;
+  color: var(--black);
+}
+
+.form-title {
+  font-size: 23px;
+  font-weight: 900;
+  margin: 0 0 8px;
+}
+
+.form-description {
+  font-size: 12px;
+  color: #666;
   margin-bottom: 25px;
 }
 
-.contact .button {
-  min-width: 280px;
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 15px;
+}
+
+.form-field {
+  min-width: 0;
+}
+
+.form-field.full {
+  grid-column: 1 / -1;
+}
+
+.form-field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.required {
+  font-size: 10px;
+  background: var(--black);
+  color: white;
+  padding: 2px 6px;
+  margin-left: 6px;
+}
+
+.optional {
+  font-size: 10px;
+  color: #666;
+  margin-left: 6px;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  background: #f5f6f2;
+  color: var(--black);
+  border: 1px solid #d6d9d1;
+  border-radius: 0;
+  padding: 12px;
+  font-size: 16px;
+}
+
+.form-field textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  outline: 2px solid #718c1e;
+  outline-offset: 1px;
+}
+
+.privacy {
+  background: #f1f2ee;
+  padding: 15px;
+  margin: 25px 0 15px;
+  font-size: 11px;
+  color: #555;
+}
+
+.consent {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.consent input {
+  accent-color: var(--black);
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.submit-button {
+  width: 100%;
+  background: var(--black);
+  color: white;
+  min-height: 60px;
+  padding: 15px;
+  border: 0;
+  font-size: 15px;
+  font-weight: 900;
+  transition: .2s;
+}
+
+.submit-button:hover {
+  background: #30332c;
+}
+
+.submit-button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.form-status {
+  font-size: 13px;
+  margin-top: 15px;
+}
+
+.form-status.success {
+  color: #216b31;
+}
+
+.form-status.error {
+  color: #b52c2c;
+}
+
+.form-note {
+  font-size: 11px;
+  color: #666;
+  text-align: center;
+  margin: 12px 0 0;
+}
+
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
 }
 
 /* ==============================
@@ -829,7 +1217,6 @@ details p {
 
 footer {
   padding: 45px 0;
-  background: var(--black);
 }
 
 .footer-inner {
@@ -871,29 +1258,18 @@ footer p {
   transform: translateY(0);
 }
 
-.hero-content {
-  animation: hero-in 1s ease both;
-}
-
-@keyframes hero-in {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 /* ==============================
    RESPONSIVE
 ============================== */
 
-@media (max-width: 950px) {
+@media (max-width: 1050px) {
 
   nav {
-    gap: 16px;
+    gap: 14px;
+  }
+
+  nav a {
+    font-size: 11px;
   }
 
   .concept-grid,
@@ -901,25 +1277,27 @@ footer p {
     gap: 35px;
   }
 
-  .program-grid {
-    gap: 10px;
-  }
-
   .program-card {
     padding: 22px;
   }
 
-  .support-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
+  .support-grid,
   .price-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  .contact-grid {
+    grid-template-columns: 1fr 1.4fr;
+    gap: 25px;
+  }
+
+  .graduate-stat {
+    padding: 15px;
+  }
+
 }
 
-@media (max-width: 700px) {
+@media (max-width: 760px) {
 
   .container {
     width: 88%;
@@ -953,6 +1331,8 @@ footer p {
     flex-direction: column;
     align-items: stretch;
     gap: 0;
+    max-height: calc(100dvh - 65px);
+    overflow-y: auto;
     border-bottom: 1px solid #ffffff30;
   }
 
@@ -978,7 +1358,7 @@ footer p {
   }
 
   .hero h1 {
-    font-size: clamp(75px, 19vw, 130px);
+    font-size: clamp(65px, 19vw, 130px);
     letter-spacing: -1px;
     margin: 28px 0;
   }
@@ -1006,7 +1386,7 @@ footer p {
   }
 
   .section-heading {
-    font-size: clamp(58px, 15vw, 95px);
+    font-size: clamp(52px, 15vw, 95px);
   }
 
   .section-jp {
@@ -1022,7 +1402,9 @@ footer p {
   .program-grid,
   .trainer-grid,
   .location-grid,
-  .graduate {
+  .graduate-top,
+  .contact-grid,
+  .result-header {
     grid-template-columns: 1fr;
     gap: 20px;
   }
@@ -1061,12 +1443,63 @@ footer p {
     font-size: 14px;
   }
 
+  .result-header {
+    padding: 25px;
+  }
+
+  .result-weight {
+    font-size: 115px;
+  }
+
+  .result-stat {
+    padding: 12px 5px;
+  }
+
+  .result-stat strong {
+    font-size: 17px;
+  }
+
+  .result-gallery {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 12px;
+  }
+
+  .result-gallery::-webkit-scrollbar {
+    display: none;
+  }
+
+  .result-photo {
+    flex: 0 0 90%;
+  }
+
+  .gallery-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+  }
+
+  .gallery-controls button {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--black);
+    background: transparent;
+    color: var(--black);
+    font-size: 22px;
+  }
+
+  .gallery-controls span {
+    font-size: 12px;
+  }
+
   .price-card {
-    padding: 22px 15px;
+    padding: 22px 12px;
   }
 
   .price-amount {
-    font-size: 43px;
+    font-size: clamp(34px, 10vw, 43px);
   }
 
   .price-option {
@@ -1075,23 +1508,49 @@ footer p {
   }
 
   .graduate {
-    padding: 28px 22px;
+    padding: 28px 20px;
   }
 
   .graduate-price {
-    font-size: 75px;
+    font-size: clamp(55px, 18vw, 80px);
+  }
+
+  .graduate-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .graduate-stat strong {
+    font-size: 22px;
   }
 
   .trainer-photo-wrap img {
     max-height: 460px;
   }
 
-  .location-card {
+  .location-image,
+  .coming-soon {
+    height: 220px;
+  }
+
+  .location-body {
     padding: 25px;
   }
 
   .location-card h3 {
     font-size: 55px;
+  }
+
+  .reservation-form {
+    padding: 25px 18px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .form-title {
+    font-size: 20px;
   }
 
   .footer-inner {
@@ -1178,6 +1637,7 @@ footer p {
     <nav id="navigation">
       <a href="#concept">RESETについて</a>
       <a href="#program">90日プログラム</a>
+      <a href="#results">指導実績</a>
       <a href="#price">料金</a>
       <a href="#trainer">トレーナー</a>
       <a href="#location">店舗情報</a>
@@ -1219,7 +1679,7 @@ footer p {
     </p>
 
     <a class="button" href="#contact">
-      体験トレーニングを相談する
+      体験トレーニングを予約する
       <span>↗</span>
     </a>
 
@@ -1301,15 +1761,12 @@ footer p {
       </div>
 
       <div class="concept-visual reveal">
-
         <div class="big-number">90</div>
         <div class="days">DAYS.</div>
-
         <p>
           90日間の経験を、<br>
           これからの人生の習慣に。
         </p>
-
       </div>
 
     </div>
@@ -1320,7 +1777,7 @@ footer p {
 
 <!-- PROGRAM -->
 
-<section class="program" id="program">
+<section id="program">
 
   <div class="container">
 
@@ -1430,7 +1887,7 @@ footer p {
       <div class="support-item">
         <div class="support-number">01</div>
         <h3>マンツーマン指導</h3>
-        <p>週1回のパーソナルトレーニング。</p>
+        <p>週2回・月8回、全24回のパーソナルトレーニング。</p>
       </div>
 
       <div class="support-item">
@@ -1448,7 +1905,7 @@ footer p {
       <div class="support-item">
         <div class="support-number">04</div>
         <h3>自主トレ設計</h3>
-        <p>週1〜2回の自主トレメニューを作成。</p>
+        <p>生活スタイルに合わせた自主トレメニューを作成。</p>
       </div>
 
       <div class="support-item">
@@ -1481,6 +1938,152 @@ footer p {
 
 </section>
 
+<!-- BEFORE & AFTER -->
+
+<section class="results" id="results">
+
+  <div class="container">
+
+    <div class="section-index reveal">
+      04 / BEFORE & AFTER
+    </div>
+
+    <h2 class="section-heading reveal">
+      RESULTS.
+    </h2>
+
+    <div class="section-jp reveal">
+      ボディメイク指導実績
+    </div>
+
+    <div class="result-header reveal">
+
+      <div>
+        <div class="result-label">
+          CASE 01 / 3 MONTHS
+        </div>
+
+        <div class="result-weight">
+          −6<small>kg</small>
+        </div>
+
+        <h3>3か月間のトレーニング成果</h3>
+      </div>
+
+      <div class="result-stats">
+
+        <div class="result-stat">
+          <span>指導期間</span>
+          <strong>3か月</strong>
+        </div>
+
+        <div class="result-stat">
+          <span>トレーニング</span>
+          <strong>週2回</strong>
+        </div>
+
+        <div class="result-stat">
+          <span>食事管理</span>
+          <strong>あり</strong>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="result-gallery reveal" id="resultGallery">
+
+      <figure class="result-photo">
+
+        <img
+          src="S__20561923_0.webp"
+          alt="3か月間のボディメイク実績 正面比較"
+          loading="lazy"
+          width="1080"
+          height="1080"
+        >
+
+        <figcaption>
+          正面からの変化
+          <span>FRONT</span>
+        </figcaption>
+
+      </figure>
+
+      <figure class="result-photo">
+
+        <img
+          src="S__20561924_0.webp"
+          alt="3か月間のボディメイク実績 側面比較"
+          loading="lazy"
+          width="1080"
+          height="1080"
+        >
+
+        <figcaption>
+          側面からの変化
+          <span>SIDE</span>
+        </figcaption>
+
+      </figure>
+
+      <figure class="result-photo">
+
+        <img
+          src="S__20561925_0.webp"
+          alt="3か月間のボディメイク実績 背面比較"
+          loading="lazy"
+          width="1080"
+          height="1080"
+        >
+
+        <figcaption>
+          背面からの変化
+          <span>BACK</span>
+        </figcaption>
+
+      </figure>
+
+    </div>
+
+    <div class="gallery-controls">
+
+      <button
+        type="button"
+        id="galleryPrev"
+        aria-label="前の写真"
+      >←</button>
+
+      <span>スライドして写真を見る</span>
+
+      <button
+        type="button"
+        id="galleryNext"
+        aria-label="次の写真"
+      >→</button>
+
+    </div>
+
+    <div class="result-message reveal">
+      小さな積み重ねが、大きな変化に。
+    </div>
+
+    <p>
+      週2回のトレーニングと食事管理を通して、
+      一人ひとりの目標に合わせた身体づくりを
+      サポートします。
+    </p>
+
+    <p class="result-note">
+      ※掲載事例は個人の指導実績です。
+      身体の変化には個人差があり、
+      同様の結果を保証するものではありません。
+    </p>
+
+  </div>
+
+</section>
+
 <!-- PRICE -->
 
 <section id="price">
@@ -1488,7 +2091,7 @@ footer p {
   <div class="container">
 
     <div class="section-index accent reveal">
-      04 / PRICE PLAN
+      05 / PRICE PLAN
     </div>
 
     <h2 class="section-heading reveal">
@@ -1501,43 +2104,77 @@ footer p {
 
     <div class="graduate reveal">
 
-      <div>
+      <div class="graduate-top">
 
-        <div class="graduate-label">
-          RESET / 90 DAYS
+        <div>
+
+          <div class="graduate-label">
+            RESET / 90 DAYS
+          </div>
+
+          <h3>
+            90日卒業<br>
+            プログラム
+          </h3>
+
+          <p>
+            トレーニング・食事・生活習慣を
+            総合的にサポートするRESETの
+            オリジナルプログラム。
+          </p>
+
         </div>
 
-        <h3>
-          90日卒業<br>
-          プログラム
-        </h3>
+        <div>
 
-        <p>
-          トレーニング・食事・生活習慣を
-          総合的にサポートするRESETの
-          オリジナルプログラム。
-        </p>
+          <div class="graduate-price">
+            120,000<small>円（税込）</small>
+          </div>
+
+          <div class="installment">
+            3か月分割払い対応<br>
+            <strong>40,000円 × 3回</strong><br>
+            月初のお支払い
+          </div>
+
+        </div>
 
       </div>
 
-      <div>
+      <div class="graduate-stats">
 
-        <div class="graduate-price">
-          120,000<small>円（税込）</small>
+        <div class="graduate-stat">
+          <span>トレーニング頻度</span>
+          <strong>週2回</strong>
         </div>
 
-        <div class="installment">
-          3か月分割払い対応<br>
-          <strong>40,000円 × 3回</strong><br>
-          月初のお支払い
+        <div class="graduate-stat">
+          <span>月間セッション</span>
+          <strong>月8回</strong>
         </div>
 
-        <a class="button dark-button" href="#contact">
-          プログラムについて相談する
-          <span>↗</span>
-        </a>
+        <div class="graduate-stat">
+          <span>3か月間の合計</span>
+          <strong>全24回</strong>
+        </div>
+
+        <div class="graduate-stat">
+          <span>食事管理</span>
+          <strong>毎日対応</strong>
+        </div>
 
       </div>
+
+      <p>
+        1セッション60分。
+        毎日の食事管理・自主トレーニング設計・
+        生活習慣のサポートを含みます。
+      </p>
+
+      <a class="button dark-button" href="#contact">
+        プログラムについて相談する
+        <span>↗</span>
+      </a>
 
     </div>
 
@@ -1617,7 +2254,7 @@ footer p {
   <div class="container">
 
     <div class="section-index reveal">
-      05 / PERSONAL TRAINER
+      06 / PERSONAL TRAINER
     </div>
 
     <h2 class="section-heading reveal">
@@ -1698,7 +2335,7 @@ footer p {
   <div class="container">
 
     <div class="section-index accent reveal">
-      06 / TRAINING LOCATION
+      07 / TRAINING LOCATION
     </div>
 
     <h2 class="section-heading reveal">
@@ -1713,45 +2350,71 @@ footer p {
 
       <article class="location-card reveal">
 
-        <div class="location-number" aria-hidden="true">
-          01
+        <div class="coming-soon">
+          <strong>COMING SOON.</strong>
+          <span>ただいま準備中</span>
         </div>
 
-        <div class="location-label">
-          LOCATION / 01
+        <div class="location-body">
+
+          <div class="location-label">
+            LOCATION / 01
+          </div>
+
+          <h3>SAPPORO.</h3>
+
+          <div class="location-name">
+            札幌店
+          </div>
+
+          <p>
+            現在、オープンに向けて準備を進めています。
+          </p>
+
+          <p>
+            詳細が決まり次第、お知らせいたします。
+          </p>
+
         </div>
-
-        <h3>SAPPORO.</h3>
-
-        <div class="location-name">
-          札幌店
-        </div>
-
-        <p>
-          詳細な所在地・アクセスについては
-          お問い合わせください。
-        </p>
 
       </article>
 
       <article class="location-card reveal">
 
-        <div class="location-number" aria-hidden="true">
-          02
+        <div class="location-image">
+
+          <img
+            src="odori-gym.jpg"
+            alt="RESET大通店のトレーニング施設"
+            loading="lazy"
+          >
+
         </div>
 
-        <div class="location-label">
-          LOCATION / 02
+        <div class="location-body">
+
+          <div class="location-label">
+            LOCATION / 02
+          </div>
+
+          <h3>ODORI.</h3>
+
+          <div class="location-name">
+            大通店
+          </div>
+
+          <p>地下鉄大通駅から徒歩約3分。</p>
+
+          <p>
+            札幌市中心部で通いやすい立地です。
+          </p>
+
+          <a class="button" href="#contact">
+            大通店の体験予約
+            <span>↗</span>
+          </a>
+
         </div>
-
-        <h3>ODORI.</h3>
-
-        <div class="location-name">
-          大通店
-        </div>
-
-        <p>地下鉄大通駅から徒歩約3分。</p>
-        <p>札幌市中心部で通いやすい立地です。</p>
 
       </article>
 
@@ -1773,7 +2436,7 @@ footer p {
   <div class="container">
 
     <div class="section-index reveal">
-      07 / QUESTIONS
+      08 / QUESTIONS
     </div>
 
     <h2 class="section-heading reveal">
@@ -1788,30 +2451,50 @@ footer p {
 
       <details>
         <summary>
-          トレーニング初心者でも大丈夫ですか？
+          Q. トレーニング初心者でも大丈夫ですか？
         </summary>
         <p>
           もちろんです。
           身体の使い方や基本的なフォームから、
           一人ひとりのペースに合わせて指導します。
+          運動経験がない方もお気軽にご相談ください。
         </p>
       </details>
 
       <details>
         <summary>
-          90日卒業プログラムとは何ですか？
+          Q. 食事制限はきついですか？
         </summary>
         <p>
-          トレーニング・食事・生活習慣について学び、
-          90日後に自分で身体づくりを
-          続けられるようになることを
-          目指すプログラムです。
+          いいえ。RESETでは、お客様一人ひとりの
+          生活スタイルや目標に合わせた食事方法を
+          ご提案しています。
+          <br><br>
+          極端な食事制限や無理な糖質制限ではなく、
+          日常生活の中で無理なく続けられる
+          食事習慣を身につけることを大切にしています。
+          <br><br>
+          卒業後も継続できる、自分に合った食事方法を
+          一緒に見つけていきましょう。
         </p>
       </details>
 
       <details>
         <summary>
-          食事管理はどのように行いますか？
+          Q. 90日卒業プログラムとは何ですか？
+        </summary>
+        <p>
+          週2回・月8回のトレーニングと、
+          毎日の食事管理を通して、
+          自分自身で身体づくりを続けられる力を
+          身につけることを目指すプログラムです。
+          3か月間で合計24回のトレーニングを行います。
+        </p>
+      </details>
+
+      <details>
+        <summary>
+          Q. 食事管理はどのように行いますか？
         </summary>
         <p>
           90日卒業プログラムではLINEを利用し、
@@ -1822,22 +2505,23 @@ footer p {
 
       <details>
         <summary>
-          分割払いはできますか？
+          Q. 分割払いはできますか？
         </summary>
         <p>
-          90日卒業プログラムは
+          90日卒業プログラムは、
           40,000円ずつ3回の分割払いに対応しています。
         </p>
       </details>
 
       <details>
         <summary>
-          体験トレーニングは予約できますか？
+          Q. 体験トレーニングは予約できますか？
         </summary>
         <p>
-          Instagramのダイレクトメッセージから
-          お問い合わせください。
-          ご希望の店舗や日時についてご相談いただけます。
+          はい。ホームページ内の体験予約フォーム、
+          またはInstagramからお問い合わせください。
+          ご希望の日時を確認し、
+          トレーナーよりご案内いたします。
         </p>
       </details>
 
@@ -1847,36 +2531,348 @@ footer p {
 
 </section>
 
-<!-- CONTACT -->
+<!-- RESERVATION -->
 
 <section class="contact" id="contact">
 
-  <div class="container reveal">
+  <div class="container">
 
-    <div class="section-index">
-      08 / START YOUR JOURNEY
+    <div class="contact-intro reveal">
+
+      <div class="section-index">
+        09 / START YOUR JOURNEY
+      </div>
+
+      <h2>LET'S RESET.</h2>
+
+      <h3>新しい自分への、第一歩。</h3>
+
+      <p>
+        まずは体験トレーニングから。<br>
+        あなたの目標や身体のお悩みをお聞かせください。
+      </p>
+
     </div>
 
-    <h2>LET'S<br>RESET.</h2>
+    <div class="contact-grid">
 
-    <h3>
-      新しい自分への、第一歩。
-    </h3>
+      <div class="contact-info reveal">
 
-    <p>
-      トレーニングについてのご相談や<br>
-      体験のご予約を受け付けています。
-    </p>
+        <h3>体験までの流れ</h3>
 
-    <a
-      class="button dark-button"
-      href="https://www.instagram.com/reset_personal_/"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Instagramからお問い合わせ
-      <span>↗</span>
-    </a>
+        <div class="contact-step">
+          <strong>01 / お申し込み</strong>
+          <span>予約フォームからご希望の日時を送信。</span>
+        </div>
+
+        <div class="contact-step">
+          <strong>02 / 日程調整</strong>
+          <span>トレーナーよりメールにてご連絡。</span>
+        </div>
+
+        <div class="contact-step">
+          <strong>03 / 体験トレーニング</strong>
+          <span>カウンセリング・トレーニングを実施。</span>
+        </div>
+
+        <p>
+          トレーニング経験の有無にかかわらず、
+          お気軽にお問い合わせください。
+        </p>
+
+        <a
+          class="instagram-link"
+          href="https://www.instagram.com/reset_personal_/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Instagramからのご相談はこちら ↗
+        </a>
+
+      </div>
+
+      <form
+        class="reservation-form reveal"
+        id="reservationForm"
+        method="POST"
+        action="/api/contact"
+      >
+
+        <h3 class="form-title">
+          体験予約・お問い合わせ
+        </h3>
+
+        <p class="form-description">
+          必要事項をご入力ください。
+        </p>
+
+        <div class="form-grid">
+
+          <div class="form-field full">
+
+            <label for="type">
+              お問い合わせ種別
+              <span class="required">必須</span>
+            </label>
+
+            <select id="type" name="type" required>
+              <option value="体験トレーニング予約">
+                体験トレーニング予約
+              </option>
+              <option value="90日卒業プログラムについて">
+                90日卒業プログラムについて
+              </option>
+              <option value="通常パーソナルについて">
+                通常パーソナルについて
+              </option>
+              <option value="その他のお問い合わせ">
+                その他のお問い合わせ
+              </option>
+            </select>
+
+          </div>
+
+          <div class="form-field full">
+
+            <label for="name">
+              お名前
+              <span class="required">必須</span>
+            </label>
+
+            <input
+              id="name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              placeholder="山田 太郎"
+              maxlength="100"
+              required
+            >
+
+          </div>
+
+          <div class="form-field full">
+
+            <label for="email">
+              メールアドレス
+              <span class="required">必須</span>
+            </label>
+
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="example@email.com"
+              maxlength="254"
+              required
+            >
+
+          </div>
+
+          <div class="form-field full">
+
+            <label for="phone">
+              電話番号
+              <span class="optional">任意</span>
+            </label>
+
+            <input
+              id="phone"
+              name="phone"
+              type="tel"
+              autocomplete="tel"
+              placeholder="090-0000-0000"
+              maxlength="30"
+            >
+
+          </div>
+
+          <div class="form-field full">
+
+            <label for="locationSelect">
+              ご希望の店舗
+              <span class="required">必須</span>
+            </label>
+
+            <select
+              id="locationSelect"
+              name="location"
+              required
+            >
+              <option value="">選択してください</option>
+              <option value="大通店">大通店</option>
+              <option value="札幌店" disabled>
+                札幌店（準備中）
+              </option>
+            </select>
+
+          </div>
+
+          <div class="form-field">
+
+            <label for="date1">
+              第1希望日
+              <span class="required" id="dateRequired">
+                必須
+              </span>
+            </label>
+
+            <input
+              type="date"
+              id="date1"
+              name="date1"
+              required
+            >
+
+          </div>
+
+          <div class="form-field">
+
+            <label for="time1">
+              希望時間
+              <span class="required" id="timeRequired">
+                必須
+              </span>
+            </label>
+
+            <input
+              type="time"
+              id="time1"
+              name="time1"
+              required
+            >
+
+          </div>
+
+          <div class="form-field">
+
+            <label for="date2">
+              第2希望日
+              <span class="optional">任意</span>
+            </label>
+
+            <input
+              type="date"
+              id="date2"
+              name="date2"
+            >
+
+          </div>
+
+          <div class="form-field">
+
+            <label for="time2">
+              希望時間
+              <span class="optional">任意</span>
+            </label>
+
+            <input
+              type="time"
+              id="time2"
+              name="time2"
+            >
+
+          </div>
+
+          <div class="form-field full">
+
+            <label for="goal">
+              トレーニングの目的
+              <span class="optional">任意</span>
+            </label>
+
+            <select id="goal" name="goal">
+              <option value="">選択してください</option>
+              <option value="ダイエット">ダイエット</option>
+              <option value="ボディメイク">ボディメイク</option>
+              <option value="筋力アップ">筋力アップ</option>
+              <option value="運動習慣をつけたい">
+                運動習慣をつけたい
+              </option>
+              <option value="健康維持">健康維持</option>
+              <option value="その他">その他</option>
+            </select>
+
+          </div>
+
+          <div class="form-field full">
+
+            <label for="message">
+              ご質問・ご要望
+              <span class="optional">任意</span>
+            </label>
+
+            <textarea
+              id="message"
+              name="message"
+              maxlength="2000"
+              placeholder="ご質問やトレーニングに関するご要望などをご記入ください。"
+            ></textarea>
+
+          </div>
+
+        </div>
+
+        <div class="honeypot" aria-hidden="true">
+          <label for="website">Website</label>
+          <input
+            type="text"
+            id="website"
+            name="website"
+            tabindex="-1"
+            autocomplete="off"
+          >
+        </div>
+
+        <div class="privacy">
+          ご入力いただいた個人情報は、
+          お問い合わせへの回答、体験予約の日程調整、
+          サービス提供に必要な連絡のために利用します。
+          法令に基づく場合やサービス運営に必要な委託を除き、
+          本人の同意なく第三者に提供しません。
+        </div>
+
+        <label class="consent">
+
+          <input
+            type="checkbox"
+            name="consent"
+            value="yes"
+            required
+          >
+
+          個人情報の取り扱いに同意する
+
+        </label>
+
+        <button
+          class="submit-button"
+          id="submitButton"
+          type="submit"
+          disabled
+        >
+          予約・お問い合わせを送信する
+        </button>
+
+        <div
+          id="formStatus"
+          class="form-status"
+          role="status"
+          aria-live="polite"
+        >
+          現在、フォームの送信機能を準備中です。
+          お急ぎの方はInstagramよりご連絡ください。
+        </div>
+
+        <p class="form-note">
+          ※お申し込み時点では予約は確定していません。
+          トレーナーからの返信をもって予約確定となります。
+        </p>
+
+      </form>
+
+    </div>
 
   </div>
 
@@ -1891,6 +2887,7 @@ footer p {
   <div class="container footer-inner">
 
     <div>
+
       <a href="#home">
         <img src="reset-logo.png" alt="RESET">
       </a>
@@ -1898,10 +2895,11 @@ footer p {
       <p>
         PERSONAL TRAINING / SAPPORO
       </p>
+
     </div>
 
     <div>
-      <p>札幌店 / 大通店</p>
+      <p>札幌店（準備中） / 大通店</p>
       <p>© RESET. ALL RIGHTS RESERVED.</p>
     </div>
 
@@ -1920,6 +2918,10 @@ footer p {
 <!-- JAVASCRIPT -->
 
 <script>
+
+/* ==============================
+   MOBILE MENU
+============================== */
 
 const menuToggle = document.getElementById("menuToggle");
 const navigation = document.getElementById("navigation");
@@ -1956,7 +2958,9 @@ document.addEventListener("keydown", event => {
   }
 });
 
-/* SCROLL REVEAL */
+/* ==============================
+   SCROLL REVEAL
+============================== */
 
 if ("IntersectionObserver" in window) {
 
@@ -1982,6 +2986,181 @@ if ("IntersectionObserver" in window) {
   });
 
 }
+
+/* ==============================
+   BEFORE & AFTER GALLERY
+============================== */
+
+const gallery = document.getElementById("resultGallery");
+
+function moveGallery(direction) {
+
+  const photo = gallery.querySelector(".result-photo");
+
+  if (!photo) return;
+
+  const distance = photo.getBoundingClientRect().width + 12;
+
+  gallery.scrollBy({
+    left: distance * direction,
+    behavior: window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches ? "auto" : "smooth"
+  });
+
+}
+
+document.getElementById("galleryPrev")
+  .addEventListener("click", () => moveGallery(-1));
+
+document.getElementById("galleryNext")
+  .addEventListener("click", () => moveGallery(1));
+
+/* ==============================
+   RESERVATION DATE
+============================== */
+
+const today = new Intl.DateTimeFormat("sv-SE", {
+  timeZone: "Asia/Tokyo",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit"
+}).format(new Date());
+
+document.getElementById("date1").min = today;
+document.getElementById("date2").min = today;
+
+const inquiryType = document.getElementById("type");
+const date1 = document.getElementById("date1");
+const time1 = document.getElementById("time1");
+
+function updateRequiredFields() {
+
+  const isTrial =
+    inquiryType.value === "体験トレーニング予約";
+
+  date1.required = isTrial;
+  time1.required = isTrial;
+
+  document.getElementById("dateRequired").hidden = !isTrial;
+  document.getElementById("timeRequired").hidden = !isTrial;
+
+}
+
+inquiryType.addEventListener(
+  "change",
+  updateRequiredFields
+);
+
+updateRequiredFields();
+
+/* ==============================
+   EMAIL SUBMISSION
+============================== */
+
+/*
+  メール送信APIの設定完了後に
+  false を true に変更する。
+*/
+
+const FORM_ENABLED = false;
+
+const form = document.getElementById("reservationForm");
+const submitButton = document.getElementById("submitButton");
+const formStatus = document.getElementById("formStatus");
+
+if (FORM_ENABLED) {
+  submitButton.disabled = false;
+  formStatus.textContent = "";
+}
+
+form.addEventListener("submit", async event => {
+
+  event.preventDefault();
+
+  if (!FORM_ENABLED) {
+
+    formStatus.className = "form-status error";
+
+    formStatus.textContent =
+      "現在、送信機能を準備中です。";
+
+    return;
+
+  }
+
+  if (!form.reportValidity()) return;
+
+  const data = Object.fromEntries(
+    new FormData(form).entries()
+  );
+
+  if (
+    Boolean(data.date2) !== Boolean(data.time2)
+  ) {
+
+    formStatus.className = "form-status error";
+
+    formStatus.textContent =
+      "第2希望日は日付と時間の両方をご入力ください。";
+
+    return;
+
+  }
+
+  submitButton.disabled = true;
+  submitButton.textContent = "送信中...";
+  formStatus.className = "form-status";
+  formStatus.textContent = "";
+
+  try {
+
+    const response = await fetch("/api/contact", {
+
+      method: "POST",
+
+      headers: {
+        "Content-Type": "application/json"
+      },
+
+      body: JSON.stringify(data)
+
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || result.success !== true) {
+      throw new Error("送信に失敗しました");
+    }
+
+    formStatus.className = "form-status success";
+
+    formStatus.textContent =
+      "お問い合わせを受け付けました。" +
+      "トレーナーからの返信をお待ちください。";
+
+    form.reset();
+    updateRequiredFields();
+
+  } catch (error) {
+
+    formStatus.className = "form-status error";
+
+    formStatus.textContent =
+      "送信を確認できませんでした。" +
+      "時間をおいて再度お試しいただくか、" +
+      "Instagramからお問い合わせください。";
+
+  } finally {
+
+    submitButton.disabled = false;
+
+    submitButton.textContent =
+      "予約・お問い合わせを送信する";
+
+  }
+
+});
 
 </script>
 
