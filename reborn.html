@@ -1870,5 +1870,693 @@ document.getElementById("year").textContent =
 
 </script>
 
+<!-- =====================================
+     RE:BORN ENTRY FORM
+===================================== -->
+
+<style>
+
+#reborn-entry-form {
+  width: min(760px, calc(100% - 32px));
+  margin: 60px auto;
+  padding: 45px;
+  background: #161616;
+  border: 1px solid #393939;
+  border-top: 2px solid #b82d3d;
+  border-radius: 12px;
+  color: #f5f3ef;
+  font-family: "Noto Sans JP", sans-serif;
+  scroll-margin-top: 100px;
+}
+
+#reborn-entry-form * {
+  box-sizing: border-box;
+}
+
+#reborn-entry-form .rf-label {
+  color: #ed5866;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .2em;
+  margin-bottom: 15px;
+}
+
+#reborn-entry-form h2 {
+  font-size: clamp(24px, 4vw, 36px);
+  font-weight: 800;
+  line-height: 1.5;
+  margin: 0 0 15px;
+}
+
+#reborn-entry-form .rf-intro {
+  color: #bbbbbb;
+  font-size: 13px;
+  line-height: 1.9;
+  margin-bottom: 30px;
+}
+
+#reborn-entry-form .rf-plan {
+  background: #211619;
+  border: 1px solid #65303a;
+  padding: 20px;
+  border-radius: 6px;
+  margin-bottom: 30px;
+}
+
+#reborn-entry-form .rf-plan-price {
+  font-size: 32px;
+  font-weight: 800;
+  color: #ed5866;
+}
+
+#reborn-entry-form .rf-plan-price small {
+  font-size: 12px;
+  color: #cccccc;
+}
+
+#reborn-entry-form .rf-plan-detail {
+  font-size: 12px;
+  line-height: 1.9;
+  color: #dddddd;
+  margin-top: 8px;
+}
+
+#reborn-entry-form .rf-field {
+  margin-bottom: 22px;
+}
+
+#reborn-entry-form .rf-field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+
+#reborn-entry-form .rf-required {
+  font-size: 10px;
+  color: #ed8994;
+  margin-left: 8px;
+}
+
+#reborn-entry-form .rf-optional {
+  font-size: 10px;
+  color: #aaaaaa;
+  margin-left: 8px;
+}
+
+#reborn-entry-form input:not([type="checkbox"]),
+#reborn-entry-form select,
+#reborn-entry-form textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 14px;
+  background: #101010;
+  border: 1px solid #444444;
+  border-radius: 5px;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 16px;
+  color-scheme: dark;
+  outline: none;
+  transition: border-color .2s;
+}
+
+#reborn-entry-form input:focus,
+#reborn-entry-form select:focus,
+#reborn-entry-form textarea:focus {
+  border-color: #ed5866;
+}
+
+#reborn-entry-form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+#reborn-entry-form .rf-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+#reborn-entry-form .rf-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 20px 0;
+  cursor: pointer;
+}
+
+#reborn-entry-form input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: #b82d3d;
+}
+
+#reborn-entry-form .rf-privacy {
+  padding: 15px;
+  background: #101010;
+  border: 1px solid #333333;
+  border-radius: 5px;
+  font-size: 11px;
+  color: #bbbbbb;
+  line-height: 1.9;
+}
+
+#reborn-entry-form .rf-submit {
+  display: block;
+  width: 100%;
+  padding: 18px;
+  background: #b82d3d;
+  border: none;
+  border-radius: 5px;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .3s;
+}
+
+#reborn-entry-form .rf-submit:hover {
+  background: #d33c4e;
+}
+
+#reborn-entry-form .rf-submit:disabled {
+  opacity: .5;
+  cursor: wait;
+}
+
+#reborn-entry-form .rf-note {
+  font-size: 11px;
+  color: #aaaaaa;
+  line-height: 1.8;
+  text-align: center;
+  margin-top: 15px;
+}
+
+#reborn-entry-form .rf-status {
+  font-size: 13px;
+  line-height: 1.8;
+  margin-top: 15px;
+  white-space: pre-line;
+}
+
+#reborn-entry-form .rf-status.success {
+  color: #a8dfb0;
+}
+
+#reborn-entry-form .rf-status.error {
+  color: #ff8996;
+}
+
+#reborn-entry-form .rf-honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+
+  #reborn-entry-form {
+    padding: 24px 18px;
+    margin: 35px auto 110px;
+  }
+
+  #reborn-entry-form .rf-grid {
+    gap: 8px;
+  }
+
+  #reborn-entry-form input:not([type="checkbox"]),
+  #reborn-entry-form select {
+    padding: 12px 8px;
+  }
+
+  #reborn-entry-form .rf-plan-price {
+    font-size: 28px;
+  }
+
+}
+
+</style>
+
+<section id="reborn-entry-form">
+
+  <div class="rf-label">
+    RE:BORN / ENTRY
+  </div>
+
+  <h2>新しい自分への第一歩。</h2>
+
+  <p class="rf-intro">
+    変わりたいと思った、その瞬間から。<br>
+    あなたの新しい挑戦をRESETがサポートします。
+  </p>
+
+  <div class="rf-plan">
+
+    <div class="rf-plan-price">
+      ¥30,000 <small>/ 月・税込</small>
+    </div>
+
+    <div class="rf-plan-detail">
+      月8回・1回60分<br>
+      基本的な食事サポート付き<br>
+      1か月単位の契約<br>
+      特別価格は最大3か月間<br>
+      初回募集5名限定
+    </div>
+
+  </div>
+
+  <form id="rebornForm">
+
+    <input
+      type="hidden"
+      name="type"
+      value="RE:BORN申し込み"
+    >
+
+    <input
+      type="hidden"
+      name="location"
+      value="大通店"
+    >
+
+    <div class="rf-field">
+
+      <label for="rf-name">
+        お名前
+        <span class="rf-required">必須</span>
+      </label>
+
+      <input
+        id="rf-name"
+        type="text"
+        name="name"
+        placeholder="山田 太郎"
+        autocomplete="name"
+        maxlength="100"
+        required
+      >
+
+    </div>
+
+    <div class="rf-field">
+
+      <label for="rf-age">
+        年齢
+        <span class="rf-required">必須</span>
+      </label>
+
+      <input
+        id="rf-age"
+        type="number"
+        name="age"
+        min="18"
+        max="120"
+        step="1"
+        placeholder="23"
+        required
+      >
+
+      <p class="rf-note">
+        RE:BORNは18歳以上の方が対象です。
+      </p>
+
+    </div>
+
+    <div class="rf-field">
+
+      <label for="rf-email">
+        メールアドレス
+        <span class="rf-required">必須</span>
+      </label>
+
+      <input
+        id="rf-email"
+        type="email"
+        name="email"
+        autocomplete="email"
+        maxlength="254"
+        placeholder="example@email.com"
+        required
+      >
+
+    </div>
+
+    <div class="rf-field">
+
+      <label for="rf-phone">
+        電話番号
+        <span class="rf-optional">任意</span>
+      </label>
+
+      <input
+        id="rf-phone"
+        type="tel"
+        name="phone"
+        autocomplete="tel"
+        maxlength="30"
+        placeholder="090-0000-0000"
+      >
+
+    </div>
+
+    <div class="rf-field">
+
+      <label for="rf-location">
+        トレーニング場所
+      </label>
+
+      <input
+        id="rf-location"
+        type="text"
+        value="大通店"
+        readonly
+      >
+
+    </div>
+
+    <div class="rf-field">
+
+      <label for="rf-date1">
+        第1希望日時
+        <span class="rf-required">必須</span>
+      </label>
+
+      <div class="rf-grid">
+
+        <input
+          id="rf-date1"
+          type="date"
+          name="date1"
+          aria-label="第1希望日"
+          required
+        >
+
+        <input
+          type="time"
+          name="time1"
+          aria-label="第1希望時間"
+          required
+        >
+
+      </div>
+
+    </div>
+
+    <div class="rf-field">
+
+      <label for="rf-date2">
+        第2希望日時
+        <span class="rf-optional">任意</span>
+      </label>
+
+      <div class="rf-grid">
+
+        <input
+          id="rf-date2"
+          type="date"
+          name="date2"
+          aria-label="第2希望日"
+        >
+
+        <input
+          type="time"
+          name="time2"
+          aria-label="第2希望時間"
+        >
+
+      </div>
+
+    </div>
+
+    <div class="rf-field">
+
+      <label for="rf-goal">
+        トレーニングの目標
+        <span class="rf-required">必須</span>
+      </label>
+
+      <select
+        id="rf-goal"
+        name="goal"
+        required
+      >
+
+        <option value="">
+          選択してください
+        </option>
+
+        <option value="ダイエット">
+          ダイエット
+        </option>
+
+        <option value="ボディメイク">
+          ボディメイク
+        </option>
+
+        <option value="筋力アップ">
+          筋力アップ
+        </option>
+
+        <option value="自分に自信をつけたい">
+          自分に自信をつけたい
+        </option>
+
+        <option value="運動習慣をつけたい">
+          運動習慣をつけたい
+        </option>
+
+        <option value="その他">
+          その他
+        </option>
+
+      </select>
+
+    </div>
+
+    <div class="rf-field">
+
+      <label for="rf-message">
+        その他のご相談
+        <span class="rf-optional">任意</span>
+      </label>
+
+      <textarea
+        id="rf-message"
+        name="message"
+        maxlength="2000"
+        placeholder="ご質問やご要望がございましたら、ご記入ください。"
+      ></textarea>
+
+    </div>
+
+    <div class="rf-honeypot" aria-hidden="true">
+
+      <input
+        type="text"
+        name="website"
+        tabindex="-1"
+        autocomplete="off"
+      >
+
+    </div>
+
+    <div class="rf-privacy">
+
+      ご入力いただいた個人情報は、RESETが
+      お申し込みへの対応、日程調整、
+      サービスのご案内に利用します。
+
+      メール送信には外部サービスを利用します。
+      法令に基づく場合などを除き、
+      ご本人の同意なく目的外で第三者に提供することはありません。
+
+      SNSへの写真・動画の掲載については、
+      別途ご本人の同意を確認します。
+
+    </div>
+
+    <label class="rf-consent">
+
+      <input
+        type="checkbox"
+        name="consent"
+        value="yes"
+        required
+      >
+
+      個人情報の取り扱いに同意します。
+
+    </label>
+
+    <button
+      type="submit"
+      class="rf-submit"
+      id="rf-submit"
+    >
+      RE:BORNに申し込む →
+    </button>
+
+    <div
+      id="rf-status"
+      class="rf-status"
+      role="status"
+      aria-live="polite"
+    ></div>
+
+    <p class="rf-note">
+      お申し込み時点では契約・予約は確定しません。<br>
+      内容確認後、担当トレーナーよりご連絡します。
+    </p>
+
+  </form>
+
+</section>
+
+<script>
+
+(function () {
+
+  const section =
+    document.getElementById("reborn-entry-form");
+
+  const form =
+    document.getElementById("rebornForm");
+
+  const submitButton =
+    document.getElementById("rf-submit");
+
+  const status =
+    document.getElementById("rf-status");
+
+  // 既存の申し込みセクション内へ移動
+  const entrySection =
+    document.getElementById("entry");
+
+  if (entrySection) {
+    entrySection.appendChild(section);
+  } else {
+    const footer = document.querySelector("footer");
+
+    if (footer) {
+      footer.before(section);
+    }
+  }
+
+  // 日本時間で本日の日付を取得
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Tokyo",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).formatToParts(new Date());
+
+  const dateParts = Object.fromEntries(
+    parts.map(part => [part.type, part.value])
+  );
+
+  const today =
+    `${dateParts.year}-${dateParts.month}-${dateParts.day}`;
+
+  form.elements.date1.min = today;
+  form.elements.date2.min = today;
+
+  let sending = false;
+
+  form.addEventListener("submit", async function (event) {
+
+    event.preventDefault();
+
+    if (sending) return;
+
+    status.textContent = "";
+    status.className = "rf-status";
+
+    const data = Object.fromEntries(
+      new FormData(form).entries()
+    );
+
+    if (
+      Boolean(data.date2) !== Boolean(data.time2)
+    ) {
+
+      status.classList.add("error");
+
+      status.textContent =
+        "第2希望は日付と時間の両方を入力してください。";
+
+      return;
+
+    }
+
+    sending = true;
+    submitButton.disabled = true;
+    submitButton.textContent = "送信中...";
+
+    try {
+
+      const response = await fetch("/api/contact", {
+
+        method: "POST",
+
+        headers: {
+          "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify(data)
+
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || result.success !== true) {
+
+        throw new Error(
+          result.message ||
+          "送信できませんでした。時間をおいて再度お試しください。"
+        );
+
+      }
+
+      status.classList.add("success");
+
+      status.textContent =
+        "お申し込みありがとうございます。\n" +
+        "内容を確認後、担当トレーナーよりご連絡します。";
+
+      form.reset();
+
+    } catch (error) {
+
+      status.classList.add("error");
+
+      status.textContent =
+        error.message ||
+        "送信に失敗しました。再度お試しください。";
+
+    } finally {
+
+      sending = false;
+      submitButton.disabled = false;
+
+      submitButton.textContent =
+        "RE:BORNに申し込む →";
+
+    }
+
+  });
+
+})();
+
+</script>
+
+<!-- END RE:BORN ENTRY FORM -->
+
 </body>
 </html>
